@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f2a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="算命学占い">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>算命学占い わたしの星と運の流れ</title>
+<meta name="claude:search" content="生年月日と性別を入れると、算命学の命式（陰占）、人体星図、天中殺、大運、年運を計算して表示する占いツールです。藍色の帯に朱色の差し色を使った和風の画面で、星の意味もやさしい言葉で説明します。算命学の命式計算機、命式表とも呼ばれるものです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1328);--ink:light-dark(#1b1d29,#eceef7);--sub:light-dark(#5b5f72,#a9aec4);--ai:#1f2a5c;--ai2:light-dark(#e9ecf6,#1a2044);--shu:#d2452b;--line:light-dark(#dcdfea,#2b3157);--card:light-dark(#ffffff,#151a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,.mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;line-height:1.15}
+h2{font-size:26px;margin:0 0 6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.lead{color:var(--sub);margin:0 0 18px}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:17px}
+:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ai);color:#fff;padding:26px 0 30px}
+.top h1{font-size:clamp(32px,6vw,48px);margin:0}
+.top h1 .t1,.top h1 .t2{display:block}
+.top h1 .t2{font-size:clamp(22px,4.5vw,34px);margin-top:4px}
+.top h1 .nb,.top .catch .nb{white-space:nowrap}
+.top p.catch{margin:8px 0 6px;color:#fff;font-weight:700}
+.top p{margin:6px 0 18px;color:#c9cfe6}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:15px;color:#c9cfe6}
+input[type=date],input[type=text]{height:48px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:#1b1d29}
+.seg{display:flex;border-radius:10px;overflow:hidden;background:#2f3b74}
+.seg button{height:48px;min-width:64px;border:0;background:none;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ai);font-weight:700}
+.go{height:48px;padding:0 26px;border:0;border-radius:10px;background:var(--shu);color:#fff;font-weight:700;cursor:pointer}
+.err{color:#ffd3c9;margin-top:10px;min-height:1em}
+[hidden]{display:none!important}
+.tabs{display:flex;border-radius:10px;overflow:hidden;background:#2f3b74;width:max-content;max-width:100%;margin:0 0 16px}
+.tabs button{height:44px;padding:0 18px;border:0;background:none;color:#fff;cursor:pointer;font-size:16px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ai);font-weight:700}
+form.f2{display:grid;gap:12px;justify-items:start}
+.f2 fieldset{border:1px solid #46529a;border-radius:12px;padding:8px 14px 14px;margin:0;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.f2 legend{color:#fff;font-weight:700;padding:0 6px}
+@media(max-width:480px){.tabs button{padding:0 11px;font-size:15px}}
+.tabs{flex-wrap:wrap}
+/* はじめての方へ・文字の大きさ */
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}
+.tools .gbtn{height:40px;padding:0 14px;border-radius:10px;border:1px solid #6c78c4;background:none;color:#fff;cursor:pointer;font-size:15px}
+.fs{display:flex;align-items:center;gap:6px;color:#c9cfe6;font-size:14px;flex-wrap:wrap}
+.fs .seg button{height:40px;min-width:0;padding:0 10px;font-size:14px}
+.hbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff4ef;color:#1b1d29;border-radius:12px;padding:10px 14px;margin:0 0 16px}
+.hbar b{flex:1 1 180px}
+.hbar button{height:40px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+.hbar .rd{background:var(--shu);color:#fff;font-weight:700}
+.hbar .cl{background:#e7e1df;color:#1b1d29}
+/* 文字の大きさ：画面の中身を拡大する（説明の板の外わくは、画面の高さに合わせたまま） */
+:root[data-fs="1"] :is(header.top>.wrap,main.wrap,.glsheet .in){zoom:1.15}
+:root[data-fs="2"] :is(header.top>.wrap,main.wrap,.glsheet .in){zoom:1.3}
+.guide h3{font-size:18px;margin:18px 0 4px}
+.guide p{margin:0 0 8px}
+.guide ul{margin:0 0 8px;padding-left:1.4em}
+</style>
+<style>
+/* 用語集：点線の下線の言葉（タップで説明が開く） */
+button.gt{all:unset;cursor:pointer;border-bottom:1.5px dotted currentColor;line-height:inherit}
+button.gt:hover{color:var(--shu)}
+.cell.me button.gt:hover,.tag.red button.gt:hover,.trow.now button.gt:hover{color:inherit;opacity:.85}
+button.gt:focus-visible{outline:3px solid var(--shu);outline-offset:2px;border-radius:2px}
+h2 button.gt,.main button.gt{border-bottom-width:2px}
+/* 説明の板（画面の下から出る） */
+.glback{position:fixed;inset:0;background:rgba(10,14,35,.45);z-index:50}
+.glsheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:glup .22s ease-out}
+@keyframes glup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.glsheet .in{max-width:760px;margin:0 auto;padding:14px 20px 28px}
+.glbar{display:flex;gap:8px;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.glbar button{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--ai2);color:var(--ink);font-size:16px;cursor:pointer}
+.glbar .close{background:var(--ai);color:#fff;border-color:var(--ai);font-weight:700;margin-left:auto}
+.glsheet h2{font-size:28px;margin:4px 0 2px}
+.glsheet .yomi{color:var(--sub);font-size:15px;margin:0 0 10px}
+.glsheet .hito{font-size:18px;font-weight:700;background:var(--ai2);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.glsheet .gb p{margin:0 0 10px}
+.glsheet .gb ul{margin:-4px 0 10px;padding-left:1.4em}
+.glsheet .you{border:2px solid var(--shu);border-radius:12px;padding:12px 14px;margin-top:16px}
+.glsheet .you h3{margin:0 0 6px;font-size:17px;color:var(--shu)}
+.glsheet .you p{margin:0 0 6px}
+/* 用語集の画面 */
+.glsearch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:28px 0 8px}
+.glsearch input{flex:1 1 260px;height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--ai);background:var(--card);color:var(--ink);font-size:18px}
+.gllist{display:grid;gap:8px}
+.gllist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.gllist button:hover{border-color:var(--ai)}
+.gllist b{font-family:"Zen Old Mincho",serif;font-size:21px}
+.gllist .st{color:var(--shu);font-size:14px;white-space:nowrap}
+.gllist .yo{color:var(--sub);font-size:14px;margin-left:6px;font-weight:400;font-family:"Zen Kaku Gothic New",sans-serif}
+.gllist .h{grid-column:1/-1;color:var(--sub)}
+#glNone{color:var(--sub)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="tabs" role="group" aria-label="画面の切りかえ"><button type="button" id="tab1" aria-pressed="true">ひとりの命式</button><button type="button" id="tab2" aria-pressed="false">ふたりの相性</button><button type="button" id="tab3" aria-pressed="false">用語集</button></div>
+  <div class="tools">
+   <button type="button" class="gbtn" id="guideBtn">はじめての方へ</button>
+   <div class="fs" role="group" aria-label="文字の大きさ"><span>文字の大きさ</span><span class="seg"><button type="button" id="fs0" aria-pressed="true">標準</button><button type="button" id="fs1" aria-pressed="false">大きく</button><button type="button" id="fs2" aria-pressed="false">とても大きく</button></span></div>
+  </div>
+  <div class="hbar" id="hbar" hidden><b>はじめての方へ（3分で読めます）</b><button type="button" class="rd" id="hbarRead">読む</button><button type="button" class="cl" id="hbarClose">閉じる</button></div>
+  <h1><span class="t1">算命学占い</span><span class="t2"><span class="nb">わたしの星と</span><wbr><span class="nb">運の流れ</span></span></h1>
+  <p class="catch"><span class="nb">生年月日を入れるだけ。</span><wbr><span class="nb">あなたも占ってみませんか？</span></p>
+  <p id="lead1">生年月日を入れると、命式・人体星図・天中殺・大運がわかります。</p>
+  <div id="v2h" hidden>
+  <form id="f2" class="f2">
+   <fieldset><legend>Aさん</legend>
+    <label>生年月日<input type="date" id="bdA" min="1900-01-01" max="2099-12-31"></label>
+    <label>性別<span class="seg" role="group" aria-label="Aさんの性別"><button type="button" id="gmA" aria-pressed="true">男性</button><button type="button" id="gfA" aria-pressed="false">女性</button></span></label>
+    <label>お名前（なくても可）<input type="text" id="nmA" autocomplete="off"></label>
+   </fieldset>
+   <fieldset><legend>Bさん</legend>
+    <label>生年月日<input type="date" id="bdB" min="1900-01-01" max="2099-12-31"></label>
+    <label>性別<span class="seg" role="group" aria-label="Bさんの性別"><button type="button" id="gmB" aria-pressed="false">男性</button><button type="button" id="gfB" aria-pressed="true">女性</button></span></label>
+    <label>お名前（なくても可）<input type="text" id="nmB" autocomplete="off"></label>
+   </fieldset>
+   <button class="go" type="submit">相性を見る</button>
+  </form>
+  <div class="err" id="err2" role="alert"></div>
+  </div>
+  <div id="v1h">
+  <form id="f">
+   <label>生年月日<input type="date" id="bd" min="1900-01-01" max="2099-12-31" required></label>
+   <label>性別<span class="seg" role="group" aria-label="性別"><button type="button" id="gm" aria-pressed="true">男性</button><button type="button" id="gf" aria-pressed="false">女性</button></span></label>
+   <label>お名前（なくても可）<input type="text" id="nm" placeholder="例：さくら" autocomplete="off"></label>
+   <button class="go" type="submit">占う</button>
+  </form>
+  <div class="err" id="err" role="alert"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px 0}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.who{font-size:15px;color:var(--sub);margin:0}
+.main{font-size:clamp(40px,8vw,60px);color:var(--ai);margin:4px 0}
+:root[data-theme=dark] .main{color:#aeb9f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .main{color:#aeb9f0}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:var(--ai2);border-radius:10px;padding:8px 14px}
+.facts b{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.facts span{font-size:20px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ai);border-radius:14px;overflow:hidden;background:var(--card)}
+:root[data-theme=dark] .grid{border-color:#46529a}
+.cell{border:1px solid var(--line);padding:10px 6px;text-align:center;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+.cell small{font-size:13px;color:var(--sub);line-height:1.3}
+.cell strong{font-family:"Zen Old Mincho",serif;font-size:clamp(18px,4.4vw,24px);line-height:1.3}
+.cell.c10{background:var(--ai2)}
+.cell.me{background:var(--shu);color:#fff}
+.cell.me small,.cell.me em{color:#ffe1da}
+.cell em{font-style:normal;font-size:13px;color:var(--sub)}
+.energy{margin:10px 0 0;font-size:15px;color:var(--sub)}
+@media(max-width:480px){.cell{padding:10px 3px}.cell small,.cell em{font-size:clamp(10px,3vw,13px)}}
+#v1[data-empty]>:not(#v1empty){display:none!important}
+#v1:not([data-empty])>#v1empty{display:none}
+</style>
+<main class="wrap" id="v1" data-empty>
+ <p class="lead" id="v1empty" style="margin-top:28px">生年月日と性別を入れて、「占う」を押してください。</p>
+ <div class="hero" id="hero" aria-live="polite">
+  <div>
+   <p class="who" id="who"></p>
+   <h2 class="main" id="mainStar"></h2>
+   <p id="mainText"></p>
+   <ul class="facts" id="facts"></ul>
+  </div>
+  <div>
+   <div class="grid" id="body"></div>
+   <p class="energy" id="energy"></p>
+   <p class="anshin">点数は、エネルギーの大きさの目安です。点数が高いほど良い、という意味ではありません。</p>
+  </div>
+ </div>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}
+th{font-weight:500;color:var(--sub);font-size:14px}
+.big{font-family:"Zen Old Mincho",serif;font-size:28px}
+.zk span{display:inline-block;margin:0 3px;color:var(--sub)}
+.zk span.on{color:var(--shu);font-weight:700}
+</style>
+ <section>
+  <h2><button type="button" class="gt" data-t="陰占">陰占</button>（いんせん）：生まれた日の干支</h2>
+  <p class="lead">生まれた年・月・日を、十干（じっかん）と十二支（じゅうにし）で表したものです。赤い字の蔵干が、人体星図の計算に使われています。</p>
+  <div class="scroll"><table id="insen"></table></div>
+  <p class="lead" id="setsu" style="margin-top:12px;font-size:15px"></p>
+ </section>
+
+<style>
+.gd{display:grid;border:2px solid var(--ai);border-radius:14px;overflow:hidden;background:var(--card)}
+:root[data-theme=dark] .gd{border-color:#46529a}
+.gd>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:14px 16px;border-top:1px solid var(--line)}
+.gd>div:first-child{border-top:0}
+.gd .k{color:var(--sub);font-size:15px;padding-top:4px}
+.gd .v b{font-family:"Zen Old Mincho",serif;font-size:24px;margin-right:6px}
+.gd .v small{color:var(--sub);font-size:14px}
+.gd .v p{margin:2px 0 0;font-size:15px}
+.gd .v p.ok{color:var(--shu);font-weight:700}
+.chk{display:flex;gap:10px;align-items:baseline;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ai2);font-size:15px}
+.chk .tag{background:var(--shu);color:#fff;border-color:var(--shu);flex:none}
+@media(max-width:480px){.gd>div{grid-template-columns:minmax(0,1fr)}.gd .k{padding-top:0}}
+</style>
+ <section>
+  <h2><button type="button" class="gt" data-t="守護神">守護神</button>と<button type="button" class="gt" data-t="忌神">忌神</button>（調候）</h2>
+  <p class="lead">調候の守護神は、生まれた日の干と生まれた月の季節から決まる、命式の温度や湿り気のバランスを整える干です。忌神は、バランスをくずしやすい五行です。</p>
+  <div id="choko"></div>
+ </section>
+
+<style>
+.iso{display:grid;gap:8px}
+.iso>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.iso .k{color:var(--sub);font-size:15px}
+.iso .v{display:flex;flex-wrap:wrap;gap:6px}
+.iso .v .tag{font-size:15px;padding:3px 12px}
+.iso .none{color:var(--sub);font-size:15px}
+.isod{margin:14px 0 0;padding:0;display:grid;gap:6px}
+.isod div{font-size:15px}
+.isod dt{display:inline;font-weight:700}
+.isod dd{display:inline;margin:0;color:var(--sub)}
+</style>
+ <section>
+  <h2><button type="button" class="gt" data-t="位相法">位相法</button>（いそうほう）：干支どうしの関係</h2>
+  <p class="lead">生まれた年・月・日の干支どうしが、結びつくか、ぶつかるかを見ます。</p>
+  <div class="iso" id="iso"></div>
+  <dl class="isod" id="isod"></dl>
+ </section>
+
+<style>
+.tcs{display:grid;gap:10px}
+.trow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 16px;border-radius:12px;background:var(--ai2)}
+.trow b{font-size:20px}
+.trow.now{background:var(--shu);color:#fff}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+ <section>
+  <h2 id="tcsTitle"><button type="button" class="gt" data-t="天中殺">天中殺</button>（てんちゅうさつ）</h2>
+  <p class="lead">12年に2年ずつめぐってくる、足もとをととのえる時期です。大きなことは急がず、時間をかけて決めると安心です。年の区切りは毎年2月4日ごろ（立春）です。</p>
+  <p class="anshin">悪いことが起こる時期という意味ではありません。この先にそなえて、足もとをととのえる時期です。</p>
+  <div class="tcs" id="tcs"></div>
+ </section>
+
+<style>
+.tl{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:5.5em 4.5em minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.tr.now{border:2px solid var(--shu);background:var(--ai2)}
+.tr .age{color:var(--sub);font-size:15px}
+.tr .ks{font-family:"Zen Old Mincho",serif;font-size:24px}
+.tr .st{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.tr .st b{font-size:18px}
+.tr .tag.red{background:var(--shu);color:#fff;border-color:var(--shu)}
+</style>
+ <section>
+  <h2><button type="button" class="gt" data-t="大運">大運</button>（たいうん）：10年ごとの運の流れ</h2>
+  <p class="lead">人生を10年ずつに区切った運の流れです。赤い枠が今の10年です。</p>
+  <div class="tl" id="taiun"></div>
+ </section>
+
+ <section>
+  <h2><button type="button" class="gt" data-t="年運">年運</button>（ねんうん）：これからの3年</h2>
+  <p class="lead">その年にめぐってくる干支と星です。「律音（りっちん）」は原点に戻る年、「納音（なっちん）」は区切りをつけて新しく始める年です。「準律音」「準納音」は、それぞれ律音・納音に近い組み合わせです。</p>
+  <div class="tl" id="nenun"></div>
+ </section>
+
+ <section class="ai">
+  <h2>AIに相談する</h2>
+  <p class="lead">この人の命式と、これからの時期の情報をまとめた文章をコピーできます。AIの入力欄に貼りつけて使ってください。生年月日は入りません。</p>
+  <button type="button" class="go" id="cpy1">AIに相談する文章をコピー</button>
+  <p id="cpyMsg1" class="cpymsg" role="status"></p>
+  <div class="ailinks"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiを開く</a></div>
+  <p class="note">開いた先の入力欄に、コピーした文章を貼りつけてください。使うには、それぞれのサービスへのログインが必要なことがあります。</p>
+  <p class="note">ほかの人を占うときは、ChatGPTの「一時チャット」など、記憶を使わないチャットで貼り付けると安心です。</p>
+  <details id="aiDet1"><summary>文章を見る（うまくコピーできないときは、ここから手でコピーしてください）</summary><textarea id="aiTxt1" readonly></textarea></details>
+  <p class="note">AIの答えは、参考として読んでください。</p>
+ </section>
+
+<style>
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.dict div{padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.dict b{font-family:"Zen Old Mincho",serif;font-size:20px;margin-right:8px}
+.dict span{font-size:13px;color:var(--sub)}
+.dict p{margin:4px 0 0;font-size:16px}
+.dict div.has{border:2px solid var(--ai);background:var(--ai2)}
+:root[data-theme=dark] .dict div.has{border-color:#6c78c4}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}
+.note{font-size:14px;color:var(--sub)}
+.anshin{font-size:14px;color:var(--ink);background:transparent;border-left:4px solid var(--shu);padding:4px 0 4px 12px;margin:10px 0 14px}
+.tsuki{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 4px}
+.tsuki h3{font-size:16px;margin:0 0 6px}
+.tsuki ul{margin:0;padding-left:1.2em;font-size:15px}
+.tsuki li{margin:4px 0}
+.gogyo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 10px;max-width:380px}
+.gogyo svg{display:block;width:100%;height:auto}
+.gogyo-cap{font-size:15px;margin:0 0 14px}
+</style>
+ <section>
+  <h2>星の意味</h2>
+  <p class="lead">太い枠の星が、この人の人体星図に入っている星です。星の名前をタップすると、くわしい説明が開きます。</p>
+  <h3><button type="button" class="gt" data-t="十大主星">十大主星</button>（性格を表す星）</h3>
+  <div class="dict" id="d10"></div>
+  <h3><button type="button" class="gt" data-t="十二大従星">十二大従星</button>（エネルギーを表す星）</h3>
+  <p class="anshin">点数は、エネルギーの大きさの目安です。点数が高いほど良い、という意味ではありません。</p>
+  <div class="dict" id="d12"></div>
+ </section>
+
+ <section>
+  <details>
+   <summary>この計算について</summary>
+   <p class="note">年は立春、月は節入りで切り替えて計算しています。節入りの日付は太陽の位置から計算しているため、節入り当日に生まれた人は、生まれた時刻によって月の干支が変わることがあります。蔵干は節入り日を1日目として数えています。流派によって、星の名前や字、読み方、細かい決まりがちがうことがあります。占いは自分を知るためのヒントとして使ってください。</p>
+  </details>
+ </section>
+
+ <section class="tsuki" aria-label="占いとのつきあい方">
+  <h3>占いとのつきあい方</h3>
+  <ul>
+  <li>このアプリは、算命学の言葉の意味を知るためのものです。鑑定のかわりではありません。</li>
+  <li>星は、その人の一面を表すものです。決めつけず、「こういう面があるのかもしれない」くらいの気持ちで読んでください。</li>
+  <li>こわく聞こえる名前は、心の状態のたとえです。悪いことが起こるという意味ではありません。</li>
+  <li>健康、お金、仕事、契約、家族のことなど、大切なことは占いだけで決めず、必要に応じて専門家や公的な相談窓口にご相談ください。</li>
+  </ul>
+ </section>
+
+ <footer class="note" style="padding:24px 0 40px;border-top:1px solid var(--line)">
+  <p>守護神と忌神は、このアプリでは表示していません。</p>
+ </footer>
+</main>
+
+<style>
+.iso.stack>div{grid-template-columns:minmax(0,1fr)}
+#cmp th:first-child{text-align:left;white-space:nowrap}
+#cmp td{font-size:16px}
+#cmp tr.nw td{white-space:nowrap}
+#cmp .nb{white-space:nowrap}
+.rel p{margin:0 0 8px}
+.ai textarea{width:100%;min-height:260px;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New",sans-serif}
+#cpyMsg,.cpymsg{min-height:1.5em;margin:8px 0;font-weight:700;color:var(--shu)}
+.ailinks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.ailinks a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ai);color:var(--ink);background:var(--card);text-decoration:none;font-weight:700;font-size:16px}
+:root[data-theme=dark] .ailinks a{border-color:#6c78c4}
+.ailinks a:hover{border-color:var(--shu);color:var(--shu)}
+</style>
+<main class="wrap" id="v2" hidden>
+ <p class="lead" id="v2empty" style="margin-top:28px">AさんとBさんの生年月日を入れて、「相性を見る」を押してください。</p>
+ <div id="aiRes" hidden>
+  <section style="border-top:0">
+   <h2>2人の命式</h2>
+   <p class="lead">相性の○△×や点数は、決まりを確認中のため出していません。ここでは、2人の命式と、そのあいだにある関係だけを並べています。</p>
+   <div class="scroll"><table id="cmp"></table></div>
+  </section>
+  <section>
+   <h2>日干支どうしの関係</h2>
+   <p class="lead" id="dayLead"></p>
+   <div class="iso" id="dayRel"></div>
+  </section>
+  <section>
+   <h2>そのほかの干支どうしの関係</h2>
+   <p class="lead">2人の年・月・日の干支の組み合わせのうち、関係があるものだけを出しています。</p>
+   <div class="iso stack" id="othRel"></div>
+   <dl class="isod" id="othD"></dl>
+  </section>
+  <section class="rel">
+   <h2><button type="button" class="gt" data-t="天中殺">天中殺</button></h2>
+   <p class="lead">相手の年支・月支・日支が、自分の天中殺の支に当たるかを見ます。</p>
+   <p class="anshin">悪いことが起こる時期という意味ではありません。この先にそなえて、足もとをととのえる時期です。</p>
+   <div id="tcsRel"></div>
+  </section>
+  <section class="rel">
+   <h2><button type="button" class="gt" data-t="守護神">守護神</button></h2>
+   <p class="lead">自分の守護神が、相手の命式（天干と蔵干）にあるかを見ます。</p>
+   <div id="grdRel"></div>
+  </section>
+  <section class="ai">
+   <h2>AIに相談する</h2>
+   <p class="lead">2人の命式と、そのあいだの関係をまとめた文章をコピーできます。AIの入力欄に貼りつけて使ってください。生年月日は入りません。</p>
+   <button type="button" class="go" id="cpy">AIに相談する文章をコピー</button>
+   <p id="cpyMsg" role="status"></p>
+   <div class="ailinks"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiを開く</a></div>
+  <p class="note">開いた先の入力欄に、コピーした文章を貼りつけてください。使うには、それぞれのサービスへのログインが必要なことがあります。</p>
+  <p class="note">ほかの人を占うときは、ChatGPTの「一時チャット」など、記憶を使わないチャットで貼り付けると安心です。</p>
+   <details id="aiDet"><summary>文章を見る（うまくコピーできないときは、ここから手でコピーしてください）</summary><textarea id="aiTxt" readonly></textarea></details>
+   <p class="note">AIの答えは、参考として読んでください。</p>
+  </section>
+  <section class="tsuki" aria-label="占いとのつきあい方">
+   <h3>占いとのつきあい方</h3>
+   <ul>
+  <li>このアプリは、算命学の言葉の意味を知るためのものです。鑑定のかわりではありません。</li>
+  <li>星は、その人の一面を表すものです。決めつけず、「こういう面があるのかもしれない」くらいの気持ちで読んでください。</li>
+  <li>こわく聞こえる名前は、心の状態のたとえです。悪いことが起こるという意味ではありません。</li>
+  <li>健康、お金、仕事、契約、家族のことなど、大切なことは占いだけで決めず、必要に応じて専門家や公的な相談窓口にご相談ください。</li>
+  <li>相手の気持ちを大切にしてください。星を理由に人を責めたり、分けへだてしたりせず、お互いを知るヒントとして使ってください。</li>
+   </ul>
+  </section>
+  <footer class="note" style="padding:24px 0 40px;border-top:1px solid var(--line)">
+   <p>守護神と忌神は、このアプリでは表示していません。</p>
+  </footer>
+ </div>
+</main>
+
+<main class="wrap" id="v3" hidden>
+ <div class="glsearch">
+  <input type="search" id="glQ" placeholder="言葉で探す（例：天中殺、ちょうこう）" aria-label="用語集を言葉で探す" autocomplete="off">
+ </div>
+ <p class="lead">点線の下線がついた言葉は、タップすると説明が開きます。占ったあとは、その人の場合も出ます。</p>
+ <p id="glNone" hidden>見つかりませんでした。ほかの言葉や、ひらがなで探してみてください。</p>
+ <div id="glGroups"></div>
+ <footer class="note" style="padding:24px 0 40px;border-top:1px solid var(--line);margin-top:30px">
+  <p>資料の文章は写さず、意味を確かめたうえで、このアプリのために書いています。流派によって、説明がちがうことがあります。</p>
+ </footer>
+</main>
+
+<div class="glback" id="glBack" hidden></div>
+<div class="glsheet" id="glSheet" role="dialog" aria-modal="true" aria-labelledby="glTitle" hidden>
+ <div class="in">
+  <div class="glbar"><button type="button" id="glPrev" hidden>← もどる</button><button type="button" class="close" id="glClose">閉じる</button></div>
+  <div id="glBody"></div>
+ </div>
+</div>
+
+<script type="application/json" id="glData">{"groups":{"A":"命式の基本","B":"十大主星：性格を表す星","C":"十二大従星：エネルギーを表す星","D":"守護神","E":"位相法：干支どうしの関係","F":"時期の流れ"},"terms":[{"k":"陰占","t":"陰占","y":"いんせん","s":"★★","g":"A","h":"生まれた年・月・日を、漢字の組み合わせ（<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>）で表したものです。その人の土台を表します。","b":"<p><b>意味<\/b>：その人が生まれつき持っている土台を表します。たとえば、育った環境や家の流れ、本来の性質などです。家でたとえると「土地と基礎」にあたります。<\/p><p><b>画面のどこに<\/b>：「陰占」の表です（日・月・年の3列）。<\/p><p><b>見るときのコツ<\/b>：まず、一番左の「日」の列を見ます。日の列が、その人自身を表します。<\/p>","al":[]},{"k":"陽占","t":"陽占","y":"ようせん","s":"★★","g":"A","h":"<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>をもとに、性格や役割を「星」に置きかえたものです。","b":"<p><b>意味<\/b>：陰占が「土地と基礎」なら、陽占はその上に建つ「家の間取り」のようなものです。人柄や向いていること、人生のどの時期に力が出やすいかを表します。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>（体の形に並んだ星）が、陽占です。<\/p><p><b>見るときのコツ<\/b>：陰占と陽占は、同じ生年月日を別の角度から見たものです。片方だけで決めつけず、両方を合わせて読みます。<\/p>","al":[]},{"k":"干支","t":"干支","y":"かんし","s":"★★","g":"A","h":"<button type=\"button\" class=\"gt\" data-t=\"十干\">十干<\/button>と<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>を1つずつ組み合わせたものです。全部で60通りあります。","b":"<p><b>意味<\/b>：たとえば「丁丑」は、十干の「丁」と十二支の「丑」の組み合わせです。組み合わせは全部で60通りあり、年・月・日のそれぞれに割り当てられています。60年で生まれ年と同じ干支にもどるのが、還暦です。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表、<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>、<button type=\"button\" class=\"gt\" data-t=\"年運\">年運<\/button>に出てきます。<\/p><p><b>見るときのコツ<\/b>：上の字（十干）は外に見える面、下の字（十二支）は内側や足もとを表す、と考えると読みやすくなります。<\/p>","al":[]},{"k":"十干","t":"十干","y":"じっかん","s":"★","g":"A","h":"甲・乙・丙・丁・戊・己・庚・辛・壬・癸の10文字です。自然のものにたとえて性質を表します。","b":"<p><b>意味<\/b>：自然のものにたとえて、性質を表します。たとえば甲は大きな木、丁は灯火（ともしび）、辛は宝石、壬は海です。2つずつが同じ<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>（木・火・土・金・水）に属し、それぞれ陽と陰に分かれます（<button type=\"button\" class=\"gt\" data-t=\"陰陽\">陰陽<\/button>）。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表の「天干」の段、<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>の欄に出てきます。<\/p><p><b>見るときのコツ<\/b>：日の天干（<button type=\"button\" class=\"gt\" data-t=\"日干\">日干<\/button>）が、その人自身を表す一番大事な一文字です。<\/p>","al":[]},{"k":"十二支","t":"十二支","y":"じゅうにし","s":"★","g":"A","h":"子・丑・寅・卯・辰・巳・午・未・申・酉・戌・亥の12文字です。算命学では季節や方角を表します。","b":"<p><b>意味<\/b>：年賀状でおなじみの十二支です。算命学では、動物の意味よりも、季節や方角、時間の流れを表すものとして使います。たとえば亥は初冬、未は夏の終わりです。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表の「地支」の段、<button type=\"button\" class=\"gt\" data-t=\"天中殺\">天中殺<\/button>の名前（申酉天中殺など）に出てきます。<\/p><p><b>見るときのコツ<\/b>：月の地支は、生まれた季節を表します。<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>を決めるときに使われます。<\/p>","al":[]},{"k":"五行","t":"五行","y":"ごぎょう","s":"★★","g":"A","h":"世の中のものを、木・火・土・金・水の5つに分ける考え方です。","b":"<p><b>意味<\/b>：5つは、互いに育て合う関係と、互いにおさえ合う関係でつながっています。<\/p><ul><li>育て合う例：木が燃えて火になる。<\/li><li>おさえ合う例：水が火を消す。<\/li><li>算命学の計算は、ほとんどがこの関係をもとにしています。<\/li><\/ul><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>の欄（「火性」「水性」など）、相性の画面に出てきます。<\/p><p><b>見るときのコツ<\/b>：どれかが多すぎても少なすぎても、かたよりが出ると考えます。守護神は、そのバランスを整える役です。<\/p>","al":[]},{"k":"陰陽","t":"陰陽","y":"いんよう","s":"★","g":"A","h":"すべてのものを「陽（外に向かう）」と「陰（内に向かう）」の2つに分ける考え方です。","b":"<p><b>意味<\/b>：昼と夜、夏と冬のように、2つがそろって1つの全体になります。<button type=\"button\" class=\"gt\" data-t=\"十干\">十干<\/button>では、甲が陽の木、乙が陰の木、のように分かれます。<\/p><p><b>画面のどこに<\/b>：直接は出てきませんが、星の決まり方や、<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>の「補佐」に関わっています。<\/p><p><b>見るときのコツ<\/b>：陰と陽に良い・悪いはありません。表し方のちがいです。<\/p>","al":[]},{"k":"日干","t":"日干","y":"にっかん","s":"★★★","g":"A","h":"生まれた日の天干です。その人自身を表す、命式の中心の一文字です。","b":"<p><b>意味<\/b>：命式の中心です。<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>の星も<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>も、すべて日干を基準にして決まります。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表の、日の列の天干です。<\/p><p><b>見るときのコツ<\/b>：自分の日干の自然のたとえ（灯火、大木など）を知っておくと、ほかの説明が読みやすくなります。<\/p>","al":[]},{"k":"蔵干","t":"蔵干","y":"ぞうかん","s":"★","g":"A","h":"<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>の中に、しまわれている<button type=\"button\" class=\"gt\" data-t=\"十干\">十干<\/button>です。内面や、まだ表に出ていない力を表します。","b":"<p><b>意味<\/b>：十二支の1文字の中には、表からは見えない十干が1〜3つ入っています。季節の移り変わりのように、生まれた日が<button type=\"button\" class=\"gt\" data-t=\"節入り\">節入り<\/button>から何日目かによって、どの蔵干が働くかが決まります。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表の「蔵干」の段です。赤い字が、<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>の計算に使われた蔵干です。<\/p><p><b>見るときのコツ<\/b>：その人の内面や、まだ表に出ていない力を表すと考えられています。<\/p><p><b>流派によるちがい<\/b>：流派によって、日の数え方が1日ちがうことがあります。このアプリは、節入りの日を1日目として数えています。<\/p>","al":[]},{"k":"節入り","t":"節入り","y":"せついり","s":"★","g":"A","h":"算命学での「月の変わり目」です。1か月は1日からではなく、季節の区切りから始まります。","b":"<p><b>意味<\/b>：算命学の1か月は、カレンダーの1日ではなく、立春・立夏などの季節の区切り（節）から始まります。1年の始まりも1月1日ではなく、2月4日ごろの<button type=\"button\" class=\"gt\" data-t=\"立春\">立春<\/button>です。<\/p><p><b>画面のどこに<\/b>：<button type=\"button\" class=\"gt\" data-t=\"陰占\">陰占<\/button>の表のすぐ下に出ています。<\/p><p><b>見るときのコツ<\/b>：節入りの前後に生まれた人は、月の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>が前の月になることがあります。1月や月の初めに生まれた人は、ここを確かめてください。<\/p><p><b>流派によるちがい<\/b>：流派によって、日の数え方が1日ちがうことがあります。このアプリは、節入りの日を1日目として数えています。<\/p>","al":[]},{"k":"人体星図","t":"人体星図","y":"じんたいせいず","s":"★★★","g":"A","h":"星を人の体の形に並べた図です。どの場面で、どんな性質が出やすいかを表します。","b":"<p><b>意味<\/b>：頭・胸・お腹・右手・左手に、性格を表す星（<button type=\"button\" class=\"gt\" data-t=\"十大主星\">十大主星<\/button>）を置きます。肩と足もとには、エネルギーを表す星（<button type=\"button\" class=\"gt\" data-t=\"十二大従星\">十二大従星<\/button>）を置きます。体の場所ごとに、人生のどの場面や人間関係で、その星の性質が出やすいかを表します。<\/p><ul><li>頭：親や目上<\/li><li>胸：自分<\/li><li>お腹：子どもや目下<\/li><li>右手：配偶者（図の向かって左のマス）<\/li><li>左手：きょうだいや友人（図の向かって右のマス）<\/li><\/ul><p><b>流派によるちがい<\/b>：図は、体を正面から見た形です。そのため、右手は図の向かって左のマスになります。右手・左手の呼び名が逆の流派もあります（星が入るマスは同じです）。<\/p><p><b>画面のどこに<\/b>：画面の一番上の、9つのマスの図です。<\/p><p><b>見るときのコツ<\/b>：まず胸の星（<button type=\"button\" class=\"gt\" data-t=\"主星\">主星<\/button>）を見て、そのあとで周りの星を見ると読みやすくなります。<\/p>","al":[]},{"k":"主星","t":"主星","y":"しゅせい","s":"★★★","g":"A","h":"<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>の、胸にある星です。その人の中心になる性格を表します。","b":"<p><b>意味<\/b>：いくつもの星の中で、いちばん自分らしさが出やすい星です。家でたとえると「大黒柱」にあたります。<\/p><p><b>画面のどこに<\/b>：画面の一番上に、大きな字で出ています（胸のマスも同じ星です）。<\/p><p><b>見るときのコツ<\/b>：主星は性格の中心ですが、ほかの星も合わせて1人の人ができています。主星だけで決めつけないことが大切です。<\/p>","al":["胸の星"]},{"k":"十大主星","t":"十大主星","y":"じゅうだいしゅせい","s":"★★★","g":"B","h":"性格や心の動きを表す、10の星です。","b":"<p><b>意味<\/b>：人がもともと持っている5つの本能を、それぞれ陽（強く外に出る）と陰（やわらかく内に向かう）に分けて、10の星にしたものです。星は、<button type=\"button\" class=\"gt\" data-t=\"日干\">日干<\/button>と、ほかの干との関係（<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>の育て合い・おさえ合い）から決まります。<\/p><ul><li>自分を守る力（守備本能）：<button type=\"button\" class=\"gt\" data-t=\"貫索星\">貫索星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"石門星\">石門星<\/button><\/li><li>気持ちを伝える力（伝達本能）：<button type=\"button\" class=\"gt\" data-t=\"鳳閣星\">鳳閣星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"調舒星\">調舒星<\/button><\/li><li>人を引きつける力（魅力本能）：<button type=\"button\" class=\"gt\" data-t=\"禄存星\">禄存星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"司禄星\">司禄星<\/button><\/li><li>向かっていく力（攻撃本能）：<button type=\"button\" class=\"gt\" data-t=\"車騎星\">車騎星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"牽牛星\">牽牛星<\/button><\/li><li>学ぶ力（習得本能）：<button type=\"button\" class=\"gt\" data-t=\"龍高星\">龍高星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"玉堂星\">玉堂星<\/button><\/li><\/ul><p><b>起こりやすいこと<\/b>：<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>には5つの星が入ります。そのため、同じ人でも、家族の前、職場、友人の前とで、ちがう顔が出ることがあります。<\/p><p><b>過ごし方<\/b>：星に良い・悪いはありません。自分の星の性質を知って、合う場面で生かすことが大切です。<\/p>","al":[]},{"k":"貫索星","t":"貫索星","y":"かんさくせい","s":"★★（胸にあるときは★★★）","g":"B","h":"自分のペースを守る、芯の強い星です。","b":"<p><b>五行・陰陽／本能<\/b>：木性・陽／守備本能<\/p><p><b>意味<\/b>：自分を守る力が、まっすぐ外に向かう星です。大きな木が1本で立っているように、自分の考えをしっかり持ち、一人でもこつこつ進みます。人にたとえると、きょうだいや友人にあたります。<\/p><p><b>起こりやすいこと<\/b>：一度決めたことは、周りに何を言われてもやり通します。人に頼らずに仕事を進めるので、気づくとまとめ役になっていることもあります。一方で、人から注意されると、守りに入って、耳をふさいでしまいやすい面があります。<\/p><p><b>過ごし方<\/b>：自分の考えで進められる仕事や役割で、力が出ます。人の意見を「攻撃」ではなく「材料」として、いったん受け取ってみると、考えの幅が広がります。<\/p>","al":[]},{"k":"石門星","t":"石門星","y":"せきもんせい","s":"★★（胸にあるときは★★★）","g":"B","h":"人の輪をつくり、仲間と力を合わせる星です。","b":"<p><b>五行・陰陽／本能<\/b>：木性・陰／守備本能<\/p><p><b>意味<\/b>：自分を守る力を、仲間と手をつなぐことで生かす星です。つる草が周りの木とからみ合って伸びるように、人とのつながりの中で強くなります。人にたとえると、きょうだいや友人にあたります。<\/p><p><b>起こりやすいこと<\/b>：年齢や立場をこえて、だれとでも気軽に付き合えます。地域の集まりや職場のチームで、自然と中心になることが多い星です。外からはおだやかに見えても、内には負けん気の強さを持っています。顔が広い一方で、相手のふところ深くまでは入りこまないこともあります。<\/p><p><b>過ごし方<\/b>：チームで取り組むことや、人と人をつなぐ役で力が出ます。尽くしたぶんの見返りを求めすぎないと、関係が長く続きます。<\/p>","al":[]},{"k":"鳳閣星","t":"鳳閣星","y":"ほうかくせい","s":"★★（胸にあるときは★★★）","g":"B","h":"ものごとを楽しみ、ありのままに伝える星です。","b":"<p><b>五行・陰陽／本能<\/b>：火性・陽／伝達本能<\/p><p><b>意味<\/b>：気持ちを伝える力が、明るく外に向かう星です。日だまりのような、ゆったりとしてあたたかい人柄を表します。人にたとえると、子どもにあたります。<\/p><p><b>起こりやすいこと<\/b>：引っこしや職場が変わっても、無理なくその場に溶けこみます。人のようすをよく見ていて、見たことや感じたことを、そのまま言葉にします。気持ちが顔に出やすく、気の進まないことが続くと元気をなくしやすい面があります。<\/p><p><b>過ごし方<\/b>：好きなことや趣味の時間を大切にすると、心のバランスが整います。会話や、身近な楽しみを味わう時間が、この星の力を引き出します。<\/p>","al":[]},{"k":"調舒星","t":"調舒星","y":"ちょうじょせい","s":"★★（胸にあるときは★★★）","g":"B","h":"感じる力が豊かで、繊細な心を持つ星です。","b":"<p><b>五行・陰陽／本能<\/b>：火性・陰／伝達本能<\/p><p><b>意味<\/b>：気持ちを伝える力が、内側に深く向かう星です。ろうそくの火のように、静かな場所でこそ光ります。人にたとえると、子どもにあたります。<\/p><p><b>起こりやすいこと<\/b>：頭の中で思いをふくらませる、一人の時間を好みます。人の言葉の裏にある本当の気持ちに、よく気がつきます。大切にしている気持ちや考えを軽く扱われると、強く反発することがあります。心の中をあまり見せないので、まわりからは気持ちがつかみにくい人に見えることもあります。<\/p><p><b>過ごし方<\/b>：文章や絵、音楽など、感じたことを形にする場を持つと、心が落ち着きます。気持ちをわかってくれる人が身近に一人でもいると、支えになります。<\/p>","al":[]},{"k":"禄存星","t":"禄存星","y":"ろくぞんせい","s":"★★（胸にあるときは★★★）","g":"B","h":"愛情深く、人を引きつける星です。","b":"<p><b>五行・陰陽／本能<\/b>：土性・陽／魅力本能<\/p><p><b>意味<\/b>：人を引きつける力が、外に向かって広がる星です。困っている人を放っておけない、面倒見のよさを表します。人にたとえると、父親にあたるとされます。<\/p><p><b>起こりやすいこと<\/b>：だれにでもやさしく接するので、いつの間にかまわりに人が集まってきます。お金は、ためるより、人のために回すほうが得意です。そのぶん、手元にお金が残りにくいことがあります。尽くした気持ちが相手に届かないと、心が離れやすい面もあります。<\/p><p><b>過ごし方<\/b>：人の役に立つ仕事や、人と接する役割で力が出ます。見返りを期待しすぎず、「自分がしたいからする」と考えると、気持ちが楽になります。お金は、使い道を決めてから回すと安心です。<\/p>","al":[]},{"k":"司禄星","t":"司禄星","y":"しろくせい","s":"★★（胸にあるときは★★★）","g":"B","h":"こつこつ積み重ね、家庭や貯えを守る星です。","b":"<p><b>五行・陰陽／本能<\/b>：土性・陰／魅力本能<\/p><p><b>意味<\/b>：人を引きつける力が、内に向かって積み重なる星です。畑を毎年ていねいに耕すような、堅実さを表します。人にたとえると、妻にあたるとされます。<\/p><p><b>起こりやすいこと<\/b>：頼まれごとを最後まできちんとやりとげ、自然と信頼が集まります。お金の出入りをよく考える人で、家計のやりくりも上手です。すぐに結果が出なくても、続けるうちに評価されていく星です。みんなに好かれようと無理をすると、身近な人とのつながりが弱くなることがあります。<\/p><p><b>過ごし方<\/b>：目の前のことを一つずつ仕上げていくことが、いちばんの近道です。付き合う人を、本当に大事な人にしぼると、長く続く関係が育ちます。<\/p>","al":[]},{"k":"車騎星","t":"車騎星","y":"しゃきせい","s":"★★（胸にあるときは★★★）","g":"B","h":"考えるより先に体が動く、まっすぐで働き者の星です。","b":"<p><b>五行・陰陽／本能<\/b>：金性・陽／攻撃本能<\/p><p><b>意味<\/b>：向かっていく力が、まっすぐ外に出る星です。先頭に立って走り出す人のように、行動力と勇気を表します。人にたとえると、男性（恋人など）にあたるとされます。流派によって、字や読み方が少しちがうことがあります。<\/p><p><b>起こりやすいこと<\/b>：考えるより先に体が動きます。負けずぎらいで、物事のけじめをはっきりつけたい人です。うそがつけず、前もって話をつけておくことや、相手の出方をうかがうことは苦手です。いったん怒ると、相手との仲がなかなか元に戻らないことがあります。<\/p><p><b>過ごし方<\/b>：体を動かすことや、目標に向かって競える場で、力が出ます。悔しさを次へのばねにできる星です。かっとなったときは、ひと呼吸おいてから話すと、関係がこじれにくくなります。<\/p>","al":[]},{"k":"牽牛星","t":"牽牛星","y":"けんぎゅうせい","s":"★★（胸にあるときは★★★）","g":"B","h":"きちんとしていて、責任感と誇りを大切にする星です。","b":"<p><b>五行・陰陽／本能<\/b>：金性・陰／攻撃本能<\/p><p><b>意味<\/b>：向かっていく力を、決まりや形を守ることに使う星です。礼儀正しく、組織の中で信頼を集めます。人にたとえると、夫にあたるとされます。<\/p><p><b>起こりやすいこと<\/b>：決まりごとを大切にし、何をするにも前もって支度を整えます。まじめさが評価されて、役職や役目をまかされることも多い星です。一方で、人からどう見られるかを気にしすぎたり、周りの意見に流されたりすることがあります。<\/p><p><b>過ごし方<\/b>：身を置く職場や集まりをよく考えて選ぶと、よさが生きます。体面より中身を大事にすると、本来の力が生きます。<\/p>","al":[]},{"k":"龍高星","t":"龍高星","y":"りゅうこうせい","s":"★★（胸にあるときは★★★）","g":"B","h":"自由に動き、新しいことを学び、古いものを変える星です。","b":"<p><b>五行・陰陽／本能<\/b>：水性・陽／習得本能<\/p><p><b>意味<\/b>：学ぶ力が、外の世界へ大きく広がる星です。大きな川の流れのように、ひとつの所にとどまらず、変化の中で知恵を育てます。人にたとえると、目上の人などにあたるとされます（流派によって説明に差があります）。<\/p><p><b>起こりやすいこと<\/b>：知らないことへの関心が強く、旅先や外国の暮らしにもすっと溶けこめます。自分なりのやり方を工夫して、新しいものを生み出します。新しいことを次々に試してみたくなるので、住まいや仕事、人との縁が、変わりやすい面もあります。<\/p><p><b>過ごし方<\/b>：旅や学び直し、ものづくりなど、試しながら学べることに力を注ぐとよい星です。変化を楽しみつつ、帰ってこられる「拠点」を持っておくと安心です。<\/p>","al":[]},{"k":"玉堂星","t":"玉堂星","y":"ぎょくどうせい","s":"★★（胸にあるときは★★★）","g":"B","h":"学ぶこと・教えることを大切にする、知恵の星です。","b":"<p><b>五行・陰陽／本能<\/b>：水性・陰／習得本能<\/p><p><b>意味<\/b>：<button type=\"button\" class=\"gt\" data-t=\"十大主星\">十大主星<\/button>のひとつです。昔から伝わる教えや、本から学んだことが、この星の知恵のもとになります。人にたとえると「母親」を表す星です。<\/p><p><b>起こりやすいこと<\/b>：興味のあることには深く打ちこみ、知識を積み重ねていきます。本を読むことや調べものを好む人が多いとされます。一方で、心がひかれないことには、なかなか気持ちが向かない面があります。まわりに流されやすい面もあると言われます。<\/p><p><b>過ごし方<\/b>：学び続けられる環境を整えることが大切です。昔からの知恵や基本を大事にして、学んだことを人に伝える場を持つと、よさが生きやすいとされます。<\/p>","al":[]},{"k":"十二大従星","t":"十二大従星","y":"じゅうにだいじゅうせい","s":"★★","g":"C","h":"人生の時期ごとの、エネルギーの強さと出方を表す12の星です。","b":"<p><b>意味<\/b>：人の一生を、お腹の中にいるころから、亡くなったあとの魂の世界まで、12の段階に分けたものです。それぞれの段階の人がもつ心の状態を、星の性質として表します。星ごとに1〜12点のエネルギーの点数があります。<button type=\"button\" class=\"gt\" data-t=\"人体星図\">人体星図<\/button>では、若いころ・働きざかり・晩年の3か所に入ります。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>起こりやすいこと<\/b>：同じ<button type=\"button\" class=\"gt\" data-t=\"十大主星\">十大主星<\/button>を持っていても、十二大従星がちがうと、その性格の出方が変わります。たとえば、行動力の星（<button type=\"button\" class=\"gt\" data-t=\"車騎星\">車騎星<\/button>）にエネルギーの大きい星が重なると、勢いや負けん気が強く出やすくなります。<\/p><p><b>過ごし方<\/b>：点数が高いほど良い、というわけではありません。エネルギーが大きい人は、使い道をはっきりさせると力が生きます。小さい人は、無理をせず、自分に合ったペースを守ることが大切です。<\/p><p><b>12の星<\/b>：<button type=\"button\" class=\"gt\" data-t=\"天報星\">天報星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天印星\">天印星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天貴星\">天貴星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天恍星\">天恍星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天南星\">天南星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天禄星\">天禄星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天将星\">天将星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天堂星\">天堂星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天胡星\">天胡星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天極星\">天極星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天庫星\">天庫星<\/button>、<button type=\"button\" class=\"gt\" data-t=\"天馳星\">天馳星<\/button><\/p>","al":[]},{"k":"天報星","t":"天報星","y":"てんぽうせい","s":"★","g":"C","h":"好奇心が強く、さまざまな才能を持ち、変わっていくことを楽しめる星です。","b":"<p><b>人生の段階<\/b>：お腹の中の赤ちゃん（やわらかく言うと「これから形になっていく命」）／エネルギー3点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：まだ形の決まっていない、お腹の中の赤ちゃんの段階です。何にでもなれる可能性を表し、気持ちや興味が移り変わりやすい性質を持ちます。<\/p><p><b>起こりやすいこと<\/b>：器用で、いくつもの分野に手を出せます。その一方で、いくつものことを一度に抱えると、どれも仕上がらないまま終わりやすい面があります。<\/p><p><b>過ごし方<\/b>：「これだけは続ける」というものを1つか2つにしぼると、多才さが実を結びます。<\/p>","al":[]},{"k":"天印星","t":"天印星","y":"てんいんせい","s":"★","g":"C","h":"人からかわいがられ、助けてもらいやすい星です。","b":"<p><b>人生の段階<\/b>：赤ちゃん（やわらかく言うと「生まれたばかりの、無心な赤ちゃん」）／エネルギー6点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：生まれたばかりの赤ちゃんの段階です。欲がなく、ありのままでいることで、周りの人を自然と笑顔にします。<\/p><p><b>起こりやすいこと<\/b>：年齢を重ねても、どこか憎めない愛きょうがあり、目上の人に引き立てられやすい星です。少しそそっかしい面もあります。お金や肩書きばかりを追いかけると、かえって空回りしやすくなります。<\/p><p><b>過ごし方<\/b>：損得を考えすぎず、まわりと一緒に笑える時間を大切にすると、よい縁に恵まれます。<\/p>","al":[]},{"k":"天貴星","t":"天貴星","y":"てんきせい","s":"★","g":"C","h":"品があり、学ぶ心を持つ、まっすぐな星です。","b":"<p><b>人生の段階<\/b>：子ども（やわらかく言うと「学校に通い始めるころの子ども」）／エネルギー9点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：学校に通い始めるころの子どもの段階です。新しいことを知る喜びと、自分を大切にする誇りを表します。<\/p><p><b>起こりやすいこと<\/b>：身だしなみや言葉づかいがきちんとしていて、物知りです。誇りが高いぶん、強がったり、意地を張ったりすることがあります。身近な人から大切にされていると感じられないと、心がかたくなりやすい面もあります。<\/p><p><b>過ごし方<\/b>：学び続けることが、この星の力になります。ときには肩の力を抜いて、素直に人に頼ることも大切です。<\/p>","al":[]},{"k":"天恍星","t":"天恍星","y":"てんこうせい","s":"★","g":"C","h":"夢とあこがれを持ち、外の世界へ飛び出す星です。","b":"<p><b>人生の段階<\/b>：思春期（やわらかく言うと「親もとを離れたくなる年ごろの若者」）／エネルギー7点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：親もとを離れたくなる、思春期の段階です。自由やロマンを求め、人をひきつける華やかさを持ちます。<\/p><p><b>起こりやすいこと<\/b>：ふるさとを出て、新しい場所で暮らすことが多いとされます。趣味や遊び心が豊かです。心の面で人に頼りすぎると、恋愛や人間関係で悩みやすくなります。<\/p><p><b>過ごし方<\/b>：自分の足で立つことを意識すると、持ち前の魅力がのびやかに生きます。<\/p>","al":[]},{"k":"天南星","t":"天南星","y":"てんなんせい","s":"★","g":"C","h":"はっきり物を言い、元気に行動する星です。","b":"<p><b>人生の段階<\/b>：青年（やわらかく言うと「社会に出たばかりの若者」）／エネルギー10点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：社会に出たばかりの青年の段階です。こわいもの知らずで、ひとつのことにまっすぐ打ちこむ力を表します。<\/p><p><b>起こりやすいこと<\/b>：思ったことをはっきり口にし、勢いよく進みます。そのぶん、周りが見えなくなったり、お金の使い方が大きくなったりすることがあります。<\/p><p><b>過ごし方<\/b>：信頼できる相談相手を持つと、勢いがよい方向に向かいます。大きな決断の前には、ひと晩おいて考えると安心です。<\/p>","al":[]},{"k":"天禄星","t":"天禄星","y":"てんろくせい","s":"★","g":"C","h":"落ち着いていて現実的、慎重に進む星です。","b":"<p><b>人生の段階<\/b>：働きざかり（やわらかく言うと「仕事も家庭も充実した大人」）／エネルギー11点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：仕事も家庭も充実した、壮年の段階です。経験にもとづいた判断力と、ねばり強さを表します。<\/p><p><b>起こりやすいこと<\/b>：よく観察してから動くので、大きな失敗が少ない星です。その反面、慎重になりすぎて、動き出すまでに時間がかかることがあります。<\/p><p><b>過ごし方<\/b>：小さなことからでも、実際にやってみる経験を重ねると、力が育ちます。<\/p>","al":[]},{"k":"天将星","t":"天将星","y":"てんしょうせい","s":"★","g":"C","h":"いちばん大きな力を持つ、リーダーの星です。","b":"<p><b>人生の段階<\/b>：人生の頂点（家長）（やわらかく言うと「一家や組織をまとめる長」）／エネルギー12点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：一家や組織の長として、人生のいちばん高い所にいる段階です。12の星の中で、もっともエネルギーが大きい星です。<\/p><p><b>起こりやすいこと<\/b>：人の上に立つ力があり、面倒見がよく、義理がたい星です。自分の考えを通したい気持ちも強く出ます。持っている力を出せる場がないと、心にもやもやがたまりやすくなります。<\/p><p><b>過ごし方<\/b>：大きな力を発散できる場（仕事、運動、趣味）を持つことが大切です。若いうちより、年齢を重ねてから花開くことも多いので、あせらずに進みます。<\/p>","al":[]},{"k":"天堂星","t":"天堂星","y":"てんどうせい","s":"★","g":"C","h":"落ち着いていて、ものごとのよしあしを見分ける力があり、人を見守る星です。","b":"<p><b>人生の段階<\/b>：老人（やわらかく言うと「経験を積んだ年長者」）／エネルギー8点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：人生経験を積んだ、長老の段階です。自分をおさえる力と、静かな落ち着きを表します。<\/p><p><b>起こりやすいこと<\/b>：若いころから大人びていて、場をわきまえた行動ができます。出しゃばらないので、おとなしい人と思われることもあります。<\/p><p><b>過ごし方<\/b>：人の前に出るより、そばで支えたり、相談にのったりする立場で力が生きる星です。経験を人に伝える役割が向いています。<\/p>","al":[]},{"k":"天胡星","t":"天胡星","y":"てんこせい","s":"★","g":"C","h":"感受性が豊かで、美しいものや音に敏感な星です。","b":"<p><b>人生の段階<\/b>：病人（やわらかく言うと「体を休め、心の働きが鋭くなっている人」）／エネルギー4点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：体が弱って、そのぶん心の働きが鋭くなる段階のたとえです。病気になりやすいという意味ではなく、体よりも心の力が強いことを表します。<\/p><p><b>起こりやすいこと<\/b>：直感が鋭く、音楽や美術、言葉の美しさをよく感じ取ります。毎日の暮らしの苦労には疲れを感じやすく、心が重くなる時期もあります。<\/p><p><b>過ごし方<\/b>：感じたことを、趣味や作品として形にすると、心が整います。疲れたときは、静かに休む時間を大切にします。<\/p><p><b>ご注意<\/b>：<button type=\"button\" class=\"gt\" data-t=\"天庫星\">天庫星<\/button>と読みが同じ「てんこせい」なので、アプリではどちらも漢字で表示します。<\/p>","al":[]},{"k":"天極星","t":"天極星","y":"てんきょくせい","s":"★","g":"C","h":"欲がなく、純粋な心を持つ星です。","b":"<p><b>人生の段階<\/b>：死（やわらかく言うと「この世の役目を終えて、心が自由になった人」）／エネルギー2点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：この世の役目を終えて、心が自由になる段階のたとえです。その人の命や運命を表すものではありません。こだわりから離れた、広い心を表します。<\/p><p><b>起こりやすいこと<\/b>：お金や地位にあまりこだわりません。ものごとの本質や、新しい考え方に関心が向きます。暮らしの細かいことには、あまり気を配らない人に見られることもあります。<\/p><p><b>過ごし方<\/b>：損得から少し離れて、考えることや、新しい分野を切りひらくことに力を注ぐと、持ち味が生きます。<\/p>","al":[]},{"k":"天庫星","t":"天庫星","y":"てんこせい","s":"★","g":"C","h":"研究熱心で、家やご先祖を大切にする星です。","b":"<p><b>人生の段階<\/b>：お墓（やわらかく言うと「ご先祖の一人として家を見守る人」）／エネルギー5点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：お墓に入り、ご先祖の一人として家を守る段階のたとえです。受け継ぐことや、ひとつのことを深くきわめる力を表します。<\/p><p><b>起こりやすいこと<\/b>：興味を持ったことにとことん打ちこむ、学者肌の星です。家のことや、受け継いだものを大切にします。夢中になっていると、まわりの話が届きにくくなることがあります。<\/p><p><b>過ごし方<\/b>：じっくり取り組める時間と場所を整えると、力が生きます。ときどき周りの意見を聞く時間をつくると、より安心です。<\/p><p><b>ご注意<\/b>：<button type=\"button\" class=\"gt\" data-t=\"天胡星\">天胡星<\/button>と読みが同じ「てんこせい」なので、アプリではどちらも漢字で表示します。<\/p>","al":[]},{"k":"天馳星","t":"天馳星","y":"てんそうせい","s":"★","g":"C","h":"ひらめきとスピードが抜群の星です。","b":"<p><b>人生の段階<\/b>：あの世（やわらかく言うと「形を持たず、自由に動き回る魂」）／エネルギー1点。段階の名前は、心の状態のたとえです。その人の運命を表すものではありません。<\/p><p><b>意味<\/b>：形を持たない魂が、自由に動き回る段階のたとえです。点数はいちばん小さいですが、力を一気に集める集中力を表します。<\/p><p><b>起こりやすいこと<\/b>：冷静で、短い時間に大きな力を出せます。人の歩調に合わせて動くのは苦手で、やる気の波が周りから読みにくいことがあります。<\/p><p><b>過ごし方<\/b>：自分で段取りを決められる仕事や役割だと、持ち味が出やすくなります。<\/p>","al":[]},{"k":"守護神","t":"守護神","y":"しゅごじん","s":"★★★","g":"D","h":"命式のバランスを整えてくれる、助けになる干です。","b":"<p><b>調候とは<\/b>：調候（ちょうこう）は、ふだんの言葉で言うと「季節の暑さ・寒さと、湿り気・乾きの具合を整えること」です。この考え方で決める守護神を、調候の守護神と言います。<\/p><p><b>意味<\/b>：<button type=\"button\" class=\"gt\" data-t=\"日干\">日干<\/button>を自然のものにたとえ、生まれた月の季節と合わせて、何があれば落ち着くかを考えます。<\/p><ul><li>たとえば、冬に生まれた灯火（丁）には、燃やす木（甲）があると、明るさを保てます。<\/li><li>夏の草には、水がありがたい、という考え方です。<\/li><li>日干と、生まれた月の<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>の組み合わせ（10×12＝120通り）の表から決まります。<\/li><\/ul><p><b>流派によるちがい<\/b>：季節で見る守護神のほかに、五行のバランスで見る守護神を使う流派もあります。<\/p><p><b>資料によって答えがちがうところ<\/b>：120通りのうち27通りは、資料によって答えが分かれています。<\/p><ul><li>このアプリでは、守護神の表示はしていません。<\/li><\/ul><p><b>起こりやすいこと<\/b>：守護神が宿命にある人は、自分の中に助けになる要素を持っているので、もともとの力を生かしやすいとされます。宿命にない人も、悪い命式というわけではありません。足りないものを外から取り入れたり、人の助けを借りたりしながら整えていく、と考えます。<\/p><p><b>過ごし方<\/b>：まず、自分の守護神が何か、宿命にあるかを知っておきます。宿命にあれば、その要素を大切に生かすことが勧められています。<\/p><p><b>組になる用語<\/b>：<button type=\"button\" class=\"gt\" data-t=\"補佐守護神\">補佐守護神<\/button>、<button type=\"button\" class=\"gt\" data-t=\"忌神\">忌神<\/button><\/p>","al":["調候","ちょうこう","調候の守護神"]},{"k":"補佐守護神","t":"補佐守護神","y":"ほさしゅごじん","s":"★★","g":"D","h":"<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>の働きを、そばで支える干です。","b":"<p><b>意味<\/b>：守護神だけでは足りないところを補う役です。会社にたとえると、社長（守護神）を支える右腕のような存在です。補佐守護神が1つの人も、2つの人もいます。資料によっては「第二守護神」と呼ばれます。並べる順番も、資料によって少しちがいます。<\/p><p><b>起こりやすいこと<\/b>：補佐守護神は、守護神と組にして見るものです。どれくらい助けになると見るかは、流派によって差があり、確認が必要です。<\/p><p><b>過ごし方<\/b>：守護神と一緒に、宿命にあるかどうかを見ておきます。<\/p><p><b>同じ五行で、陰陽がちがう干について<\/b>：守護神や補佐守護神そのものがなくても、同じ<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>で<button type=\"button\" class=\"gt\" data-t=\"陰陽\">陰陽<\/button>がちがう干（たとえば、庚金に対する辛金）があれば、アプリはそれも書き出します（このアプリでは表示していません）。これを守護神と同じ働きと見てよいかは、先生に確認中です。<\/p>","al":["第二守護神"]},{"k":"忌神","t":"忌神","y":"いみがみ","s":"★★","g":"D","h":"命式のバランスを、くずしやすい<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>です。やわらかく言うと「多すぎると、かたよりが出やすい要素」です。","b":"<p><b>大事な一言<\/b>：忌神は「悪い神さま」や「不幸を呼ぶもの」ではありません。自分の命式で、気をつけておくとよい要素を知るための目安です。<\/p><p><b>意味<\/b>：<button type=\"button\" class=\"gt\" data-t=\"守護神\">守護神<\/button>と反対の働きをする五行です。たとえば、冬に生まれた灯火に、さらに冷たい水が加わると、火が弱まってしまいます。このように、季節のかたよりを強めてしまう要素が忌神です。読み方は「いみがみ」です。四柱推命などでは「きしん」と読むこともあります。<\/p><p><b>起こりやすいこと<\/b>：忌神の五行が強くなると、かたよりが出やすいと考えます。ただし、忌神が多い命式でも、だめな人生ということではありません。苦労を経験することで、かえって力が育つ、という見方もあります。<\/p><p><b>過ごし方<\/b>：こわがって避けるより、「自分は、この要素が多すぎると疲れやすい」と知っておく程度で十分です。忌神を気にするより、守護神を生かすことに目を向けるほうが大切です。<\/p>","al":["きしん"]},{"k":"位相法","t":"位相法","y":"いそうほう","s":"★★","g":"E","h":"干支どうしが、結びつくか、ぶつかるかを見る方法です。","b":"<p><b>意味<\/b>：干支の組み合わせを、2つに分けて見ます。<\/p><ul><li>合法（ごうほう）：結びついて、まとまる・ふくらむ関係です。<button type=\"button\" class=\"gt\" data-t=\"干合\">干合<\/button>・<button type=\"button\" class=\"gt\" data-t=\"支合\">支合<\/button>・<button type=\"button\" class=\"gt\" data-t=\"半会\">半会<\/button>・<button type=\"button\" class=\"gt\" data-t=\"三合会局\">三合会局<\/button>・<button type=\"button\" class=\"gt\" data-t=\"方三位\">方三位<\/button>がこれにあたります。<\/li><li>散法（さんぽう）：離れる・ぶつかる関係です。<button type=\"button\" class=\"gt\" data-t=\"冲動\">冲動<\/button>・<button type=\"button\" class=\"gt\" data-t=\"刑\">刑<\/button>・<button type=\"button\" class=\"gt\" data-t=\"害\">害<\/button>がこれにあたります。<\/li><li>このほかに、干支の重なり方を見る<button type=\"button\" class=\"gt\" data-t=\"律音\">律音<\/button>・<button type=\"button\" class=\"gt\" data-t=\"準律音\">準律音<\/button>・<button type=\"button\" class=\"gt\" data-t=\"納音\">納音<\/button>・<button type=\"button\" class=\"gt\" data-t=\"準納音\">準納音<\/button>があります。<\/li><\/ul><p><b>大事な一言<\/b>：合法が良い、散法が悪い、とは限りません。たとえば、ある<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>が強すぎる人には、ぶつかる関係で力が散るほうが、かえって楽になることもあります。<\/p><p><b>起こりやすいこと<\/b>：宿命の中の組み合わせは、生まれ持った人との関わり方や生き方のくせを表します。<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>や<button type=\"button\" class=\"gt\" data-t=\"年運\">年運<\/button>でめぐってくる組み合わせは、その時期の動きを表します。<\/p><p><b>過ごし方<\/b>：「結びつく時期」「動く時期」の目安として、ゆったり受けとめるのがよいでしょう。<\/p>","al":["合法","散法","ごうほう","さんぽう"]},{"k":"律音","t":"律音","y":"りっちん","s":"★★","g":"E","h":"まったく同じ干支が重なることです。進む道を一つに決めることが大切になる、というしるしとされます。","b":"<p><b>意味<\/b>：「律」には「定める」という意味があるとされます。宿命の中にある場合と、<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>・<button type=\"button\" class=\"gt\" data-t=\"年運\">年運<\/button>でめぐってくる場合があります。60年に一度の還暦は、生まれた年と同じ干支がめぐる律音の年です。<\/p><p><b>起こりやすいこと<\/b>：<\/p><ul><li>律音を宿命に持つ人は、一つの道を長く続けるほど力が育ちやすく、仕事を何度も変えるのは合いにくいと言われます。<\/li><li>大運・年運でめぐると、進む道を自分で決めて、こつこつ取り組み始めるのによい時期とされます。<\/li><li>「新しい変化のきざし」と読む資料もあります。どの干支と重なるかで読み方を分ける流派もあります。<\/li><\/ul><p><b>過ごし方<\/b>：これまで続けてきたことを見直して、これからの軸をひとつ決めるとよい時期です。「もう年だから」と過去にこだわるより、再出発の機会と考えるのがよいとされます。<\/p><p><b>近い組み合わせ<\/b>：<button type=\"button\" class=\"gt\" data-t=\"準律音\">準律音<\/button><\/p>","al":[]},{"k":"準律音","t":"準律音","y":"じゅんりっちん","s":"★","g":"E","h":"律音に近い組み合わせです。","b":"<p><b>意味<\/b>：60の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>の順番で、となりどうしの組み合わせです（干は同じ<button type=\"button\" class=\"gt\" data-t=\"五行\">五行<\/button>のときだけ）。たとえば、庚戌と辛亥です。<\/p><p><b>意味づけについて<\/b>：決まりと意味を先生に確認しているため、いまは意味づけを書いていません。<\/p>","al":[]},{"k":"納音","t":"納音","y":"なっちん","s":"★★","g":"E","h":"干が同じで、支が正面に向き合う組み合わせです。やわらかく言うと「区切りと切りかえ」の関係です。","b":"<p><b>大事な一言<\/b>：悪いことが起こるという意味ではありません。これまでのやり方を見直す合図と考えます。<\/p><p><b>意味<\/b>：たとえば、丁丑と丁未です。気の流れが反対に向かう組み合わせとされます。<\/p><p><b>起こりやすいこと<\/b>：<\/p><ul><li><button type=\"button\" class=\"gt\" data-t=\"年運\">年運<\/button>や<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>でめぐると、古い習慣を手放したい、生活を整理したい、という気持ちが出やすい時期とされます。<\/li><li>宿命にある人は、親や身近な人とはちがう道を選ぶと、うまくいきやすいとされます。<\/li><\/ul><p><b>過ごし方<\/b>：身の回りの整理や、やめたかった習慣を見直すのに向いています。よい関係まで勢いで壊さないよう、ひとつずつ進めるのが安心です。<\/p><p><b>近い組み合わせ<\/b>：<button type=\"button\" class=\"gt\" data-t=\"準納音\">準納音<\/button><\/p>","al":[]},{"k":"準納音","t":"準納音","y":"じゅんなっちん","s":"★","g":"E","h":"納音に近い組み合わせです。","b":"<p><b>意味<\/b>：一方の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>が、もう一方の「納音にあたる干支」と、<button type=\"button\" class=\"gt\" data-t=\"準律音\">準律音<\/button>の関係になる組み合わせです。たとえば、丙午と丁丑です。<\/p><p><b>意味づけについて<\/b>：準律音と同じく、先生に確認できるまで意味づけを書いていません。<\/p>","al":[]},{"k":"干合","t":"干合","y":"かんごう","s":"★★","g":"E","h":"天干どうしが引き合い、結びつく関係です。","b":"<p><b>意味<\/b>：決まった2つの干の組み合わせです。甲と己、乙と庚、丙と辛、丁と壬、戊と癸の5組があります。結びつくことで、性質が変わることもあるとされます。人との縁、とくに夫婦や恋愛の縁と結びつけて語られることが多い関係です。<\/p><p><b>起こりやすいこと<\/b>：人と自然に引き合い、縁が生まれやすいとされます。<\/p><p><b>過ごし方<\/b>：生まれた縁を大切に育てると、よさが生きます。<\/p>","al":[]},{"k":"支合","t":"支合","y":"しごう","s":"★","g":"E","h":"地支どうしが自然に結びつき、まとまる関係です。","b":"<p><b>意味<\/b>：子と丑、寅と亥、卯と戌、辰と酉、巳と申、午と未の6組です。無理なく、穏やかにまとまる関係とされます。<\/p><p><b>起こりやすいこと<\/b>：こつこつと手堅く、ものごとが形になっていきやすいとされます。<\/p><p><b>過ごし方<\/b>：派手さより、地道な積み重ねを大切にすると、よさが生きます。<\/p>","al":[]},{"k":"半会","t":"半会","y":"はんかい","s":"★★","g":"E","h":"2つの地支が手を組み、ひとつの五行の力が強まる関係です。","b":"<p><b>意味<\/b>：<button type=\"button\" class=\"gt\" data-t=\"三合会局\">三合会局<\/button>の3つのうち、2つがそろった状態です。たとえば、亥と未がそろうと、木性の力が強まります。<\/p><p><b>起こりやすいこと<\/b>：前に進む力や、広がっていく力が出やすいとされます。ただし、ふくらみすぎると、まとまりにくくなるという見方もあります。<\/p><p><b>流派のちがい<\/b>：資料によっては、どの2つでも半会とするわけではありません（子・卯・午・酉のどれかを含む組だけを半会とする説明もあります）。アプリは、鑑定書の答え（未亥の半会）に合わせています。<\/p><p><b>過ごし方<\/b>：広がる力を、目的をしぼって使うとよいでしょう。<\/p>","al":[]},{"k":"三合会局","t":"三合会局","y":"さんごうかいきょく","s":"★","g":"E","h":"3つの地支がそろい、ひとつの五行の力がとても強まる関係です。","b":"<p><b>意味<\/b>：次の4つの組です。合法の中で、もっとも力が強いとされます。<\/p><ul><li>申・子・辰（水性）<\/li><li>亥・卯・未（木性）<\/li><li>寅・午・戌（火性）<\/li><li>巳・酉・丑（金性）<\/li><\/ul><p><b>起こりやすいこと<\/b>：大きなまとまりや、勢いが生まれやすいとされます。<\/p><p><b>過ごし方<\/b>：大きな力を、ひとつの方向にまとめて使うことが大切です。<\/p><p><b>2つだけそろったとき<\/b>：<button type=\"button\" class=\"gt\" data-t=\"半会\">半会<\/button><\/p>","al":[]},{"k":"方三位","t":"方三位","y":"ほうさんい","s":"★","g":"E","h":"同じ季節の3つの地支がそろい、その季節の力が強まる関係です。","b":"<p><b>意味<\/b>：次の4つの組です。<\/p><ul><li>寅・卯・辰（春）<\/li><li>巳・午・未（夏）<\/li><li>申・酉・戌（秋）<\/li><li>亥・子・丑（冬）<\/li><\/ul><p><b>起こりやすいこと<\/b>：力がひとつの方向に集まり、穏やかに広がっていくとされます。<\/p><p><b>過ごし方<\/b>：自分の得意な方向を、ゆっくり伸ばしていくのに向いています。<\/p>","al":[]},{"k":"冲動","t":"冲動","y":"ちゅうどう","s":"★★","g":"E","h":"地支どうしが、正面から向き合う関係です。やわらかく言うと「動きや変化が生まれる関係」です。","b":"<p><b>大事な一言<\/b>：悪いことが起こるという意味ではありません。止まっていたものが動き出すきっかけにもなります。<\/p><p><b>意味<\/b>：子と午、丑と未、寅と申、卯と酉、辰と戌、巳と亥の6組です。<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>の輪で、ちょうど反対側にある支どうしです。<\/p><p><b>起こりやすいこと<\/b>：<\/p><ul><li>意見がぶつかったり、環境が動いたりしやすいとされます。<\/li><li>宿命にある人は、親とはちがう道を選び、自分の生き方を切りひらいていくことがあります。<\/li><li>一度立ち止まって考え直す「ブレーキ役」になる、という見方もあります。<\/li><\/ul><p><b>過ごし方<\/b>：ぶつかりを、おたがいの考えを知る機会と考えると、関係が深まります。変化の時期は、急がず、ひとつずつ決めていくと安心です。<\/p>","al":[]},{"k":"刑","t":"刑","y":"けい","s":"★","g":"E","h":"地支どうしが、こすれ合う関係です。やわらかく言うと「おたがいを磨き合う関係」です。","b":"<p><b>大事な一言<\/b>：悪いことが起こるという意味ではありません。人との関わり方を見直す目安です。<\/p><p><b>意味<\/b>：4つの種類があります。<\/p><ul><li>生貴刑（せいきけい）：寅・巳・申。目下の人や子どもとの関係に出やすいとされます。「生気刑」と書く資料もあります。<\/li><li>庫気刑（こきけい）：丑・戌・未。目上の人や親、上司との関係に出やすいとされます。<\/li><li>旺気刑（おうきけい）：子と卯。家族や友人など、身近な人との関係に出やすいとされます。<\/li><li>自刑（じけい）：辰と辰、午と午、酉と酉、亥と亥。自分の中の迷いや葛藤として出やすいとされます。<\/li><\/ul><p><b>起こりやすいこと<\/b>：意見のちがいや、小さなすれちがいが起こりやすいとされます。その分、おたがいを磨き合い、関係が鍛えられる面もあります。<\/p><p><b>過ごし方<\/b>：言葉づかいを少していねいにするだけで、こすれ合いはやわらぎます。<\/p>","al":["生貴刑","生気刑","庫気刑","旺気刑","自刑","せいきけい","こきけい","おうきけい","じけい"]},{"k":"害","t":"害","y":"がい","s":"★","g":"E","h":"地支どうしが、おたがいのはたらきを弱め合う関係です。やわらかく言うと「足並みがそろいにくい関係」です。","b":"<p><b>大事な一言<\/b>：悪いことが起こるという意味ではありません。力の入れどころを考えるきっかけです。<\/p><p><b>意味<\/b>：子と未、丑と午、寅と巳、卯と辰、申と亥、酉と戌の6組です。<\/p><p><b>起こりやすいこと<\/b>：思うように進まない、周りと歩調が合わない、と感じることがあるとされます。くわしい読み方は、資料が少なく、確認が必要です。<\/p><p><b>過ごし方<\/b>：うまく進まないときは、無理に押し通さず、立ち止まってやり方を見直す時期と考えます。<\/p>","al":[]},{"k":"天中殺","t":"天中殺","y":"てんちゅうさつ","s":"★★★","g":"F","h":"12年のうち2年めぐってくる、「動く」より「整える」のに向いた時期です。","b":"<p><b>大事な一言<\/b>：悪いことが起こる時期という意味ではありません。この先にそなえて、足もとをととのえる時期です。<\/p><p><b>意味<\/b>：算命学では、12年ごとに、天の助けを受けにくい2年があると考えます。外に向けて広げるより、足もとをととのえるのに向いた時期と説明されることが多いです。2年になるのは、十干が10、十二支が12で、数がちがうからです。干支を順に組み合わせると、十干が甲から癸まで10進むあいだに、十二支は2つ使われずに余ります。その余った2つが、天中殺になります。1年ごとにめぐる<button type=\"button\" class=\"gt\" data-t=\"年天中殺\">年天中殺<\/button>（2年間）と、10年ごとの<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>にめぐる<button type=\"button\" class=\"gt\" data-t=\"大運天中殺\">大運天中殺<\/button>（20年間）があります。<\/p><ul><li>天中殺には、子丑・寅卯・辰巳・午未・申酉・戌亥の6つの種類があります。どれになるかは、生まれた日の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>で決まります。たとえば、甲子から癸酉までの10の干支の日に生まれた人は、戌亥天中殺です（この10日では、戌と亥が余るため）。自分の天中殺は、アプリの「天中殺」の欄に出ています。<\/li><\/ul><p><b>起こりやすいこと<\/b>：この時期に勢いで始めたことは、思ったとおりの形になりにくいと言われます。気持ちがゆれやすく、急に環境を変えたくなることもあるとされます。ただし、転職や独立、家の購入、投資などを、一律にやめたほうがよいという意味ではありません。どれくらい強く出るかは人によってちがい、流派によっても見方が分かれます。<\/p><p><b>過ごし方<\/b>：今の役目をていねいに果たすこと。学び直し、資格の勉強、体づくり、身の回りの片づけに向いています。大きなことを決めるときは、いつもより時間をかけて、まわりの人とも相談しながら決めると安心です。この時期に、もう決めたことや始めたことがあっても、心配しすぎる必要はありません。今できることを、ていねいに続けていくことが大切です。<\/p>","al":[]},{"k":"年天中殺","t":"年天中殺","y":"ねんてんちゅうさつ","s":"★★","g":"F","h":"12年に一度、2年続けてめぐってくる天中殺です。","b":"<p><b>大事な一言<\/b>：だれにでも同じようにめぐってくるもので、特別に悪い年ではありません。<\/p><p><b>意味<\/b>：その年の干支の下の字（<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>）が、自分の天中殺の2文字に当たる年です。たとえば申酉天中殺の人は、申の年と酉の年です。年の区切りは、1月1日ではなく<button type=\"button\" class=\"gt\" data-t=\"立春\">立春<\/button>（2月4日ごろ）です。いつからいつまでを天中殺の年と見るかは、流派によってちがうことがあります。このアプリは、立春で区切っています。<\/p><p><b>起こりやすいこと<\/b>：天中殺の説明のとおりです。2年目の終わりが近づくと、少しずつ動きやすくなっていくと考えます。<\/p><p><b>過ごし方<\/b>：始まる日と終わる日を、前もって知っておくと安心です。大きな予定は、時間に余裕をもって、まわりの人とも相談しながら組むと安心です。<\/p>","al":[]},{"k":"大運天中殺","t":"大運天中殺","y":"たいうんてんちゅうさつ","s":"★★","g":"F","h":"10年ごとの大運の中でめぐってくる、20年続く天中殺です。","b":"<p><b>大事な一言<\/b>：20年間ずっと悪いことが続く、という意味ではありません。目に見える成果より、内面や実力を育てるのに向いた期間です。<\/p><p><b>意味<\/b>：大運の干支の<button type=\"button\" class=\"gt\" data-t=\"十二支\">十二支<\/button>が、自分の天中殺の2文字に当たる時期です。大運は10年ごとなので、2つ続けて20年になります。めぐってくる年齢は人によってちがいます。アプリが表示する範囲では来ない人もいます。<\/p><p><b>起こりやすいこと<\/b>：欲や出世を目当てに、新しく大きなことを始めると、思うような形にまとまりにくいとされます。一方で、与えられた役目に打ちこむと、力がついていく時期とされます。大運天中殺をどう読むかは、流派によって考え方がちがいます。<\/p><p><b>過ごし方<\/b>：今いる場所での役割を大切にしながら、学び直しや腕みがき、体力づくりなど、自分を育てることに時間を使うのに向いています。<\/p>","al":[]},{"k":"大運","t":"大運","y":"たいうん","s":"★★★","g":"F","h":"人生を10年ずつに区切った、運の流れです。","b":"<p><b>意味<\/b>：生まれた月の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>から始まって、10年ごとに次の干支へ進んでいきます。10年ごとに、その時期の星（<button type=\"button\" class=\"gt\" data-t=\"十大主星\">十大主星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"十二大従星\">十二大従星<\/button>）も変わります。季節が移り変わるように、人生にもそれぞれの時期のテーマがある、と考えます。<\/p><ul><li><b>順回り・逆回り<\/b>：干支を前に進める人（順回り）と、後ろに戻る人（逆回り）がいます。生まれた年の干の<button type=\"button\" class=\"gt\" data-t=\"陰陽\">陰陽<\/button>と、男性・女性の組み合わせで決まります。<\/li><ul><li>陽の年に生まれた男性と、陰の年に生まれた女性：順回り<\/li><li>陰の年に生まれた男性と、陽の年に生まれた女性：逆回り<\/li><\/ul><li>何歳から大運が始まるかは、生まれた日から<button type=\"button\" class=\"gt\" data-t=\"節入り\">節入り<\/button>までの日数で決まります。そのため、10年の区切りが1歳から始まる人も、6歳から始まる人もいます。<\/li><\/ul><p><b>起こりやすいこと<\/b>：10年の区切りが変わるころに、仕事や暮らしの環境が変わったと感じる人が多い、と言われます。<\/p><p><b>過ごし方<\/b>：今の10年が、どんな時期かを知っておくと、無理なく計画を立てられます。<\/p><p><b>関係する用語<\/b>：<button type=\"button\" class=\"gt\" data-t=\"旬\">旬<\/button>（初旬・1旬…）、<button type=\"button\" class=\"gt\" data-t=\"大運天中殺\">大運天中殺<\/button>、<button type=\"button\" class=\"gt\" data-t=\"年運\">年運<\/button><\/p>","al":["順回り","逆回り","じゅんまわり","ぎゃくまわり"]},{"k":"旬","t":"旬・初旬","y":"じゅん・しょじゅん","s":"★","g":"F","h":"大運の、10年ひとくぎりの呼び方です。","b":"<p><b>意味<\/b>：生まれてから最初の大運が始まるまでを「初旬（しょじゅん）」と呼びます。そのあとの10年ずつを「1旬」「2旬」…と数えます。<\/p><p><b>見るときのコツ<\/b>：「3旬 〇〜〇歳」のように、年齢と一緒に見ると、自分の人生のどのあたりかがわかります。<\/p>","al":["初旬","しょじゅん"]},{"k":"年運","t":"年運","y":"ねんうん","s":"★★","g":"F","h":"その年にめぐってくる干支と、星の流れです。","b":"<p><b>意味<\/b>：毎年、その年の干支がめぐってきます。その干支と自分の<button type=\"button\" class=\"gt\" data-t=\"日干\">日干<\/button>との関係から、その年の星（<button type=\"button\" class=\"gt\" data-t=\"十大主星\">十大主星<\/button>・<button type=\"button\" class=\"gt\" data-t=\"十二大従星\">十二大従星<\/button>）が決まります。<button type=\"button\" class=\"gt\" data-t=\"大運\">大運<\/button>が「10年の季節」なら、年運は「その年の天気」のようなものです。<\/p><p><b>起こりやすいこと<\/b>：<button type=\"button\" class=\"gt\" data-t=\"律音\">律音<\/button>・<button type=\"button\" class=\"gt\" data-t=\"納音\">納音<\/button>のように、自分の干支と特別な関係になる年は、生き方を見直す節目になりやすいとされます。<button type=\"button\" class=\"gt\" data-t=\"年天中殺\">年天中殺<\/button>の年もここでわかります。<\/p><p><b>過ごし方<\/b>：大運（10年の流れ）を土台にして、年運でその年の動き方を考えると、計画が立てやすくなります。<\/p>","al":[]},{"k":"立春","t":"立春","y":"りっしゅん","s":"★","g":"F","h":"算命学での「1年の始まり」です。毎年2月4日ごろです。","b":"<p><b>意味<\/b>：算命学の1年は、1月1日ではなく立春から始まります。その年の<button type=\"button\" class=\"gt\" data-t=\"干支\">干支<\/button>も、<button type=\"button\" class=\"gt\" data-t=\"年天中殺\">年天中殺<\/button>の始まりと終わりも、立春で切りかわります。<\/p><p><b>見るときのコツ<\/b>：1月1日から2月3日ごろに生まれた人は、前の年の干支になります。年天中殺も「2月4日ごろから」と考えます。<\/p><p><b>関係する用語<\/b>：<button type=\"button\" class=\"gt\" data-t=\"節入り\">節入り<\/button><\/p>","al":[]}]}</script>
+
+<script>
+{
+// 算命学 計算エンジン
+const STEMS = "甲乙丙丁戊己庚辛壬癸".split("");
+const BRANCHES = "子丑寅卯辰巳午未申酉戌亥".split("");
+const STEM_EL = [0,0,1,1,2,2,3,3,4,4]; // 木火土金水
+const EL_NAME = "木火土金水".split("");
+
+// 太陽黄経（Meeus 低精度式）
+function jdFromDate(y, m, d) { // 0h UT 基準の JD（d は小数可）
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+function sunLon(jd) {
+  const T = (jd - 2451545.0) / 36525;
+  const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+    + (0.019993 - 0.000101 * T) * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+  const om = (125.04 - 1934.136 * T) * Math.PI / 180;
+  let lon = L0 + C - 0.00569 - 0.00478 * Math.sin(om);
+  return ((lon % 360) + 360) % 360;
+}
+// 指定黄経になる瞬間（JD, UT）を探す
+function findTerm(year, targetLon, approxMonth) {
+  let lo = jdFromDate(year, approxMonth, 1) - 20, hi = lo + 60;
+  const f = jd => { let d = sunLon(jd) - targetLon; d = ((d + 540) % 360) - 180; return d; };
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+// JD(UT) → 日本時間の日付 {y,m,d}
+function jstDate(jd) {
+  const z = Math.floor(jd + 0.5 + 9 / 24); const f = jd + 0.5 + 9 / 24 - z;
+  let A = z; if (z >= 2299161) { const a = Math.floor((z - 1867216.25) / 36524.25); A = z + 1 + a - Math.floor(a / 4); }
+  const B = A + 1524, C = Math.floor((B - 122.1) / 365.25), D = Math.floor(365.25 * C), E = Math.floor((B - D) / 30.6001);
+  const d = Math.floor(B - D - Math.floor(30.6001 * E) + f);
+  const m = E < 14 ? E - 1 : E - 13; const y = m > 2 ? C - 4716 : C - 4715;
+  return { y, m, d };
+}
+// 12 の節：[黄経, 月支 index, おおよその月]
+const SETSU = [
+  [285, 1, 1], [315, 2, 2], [345, 3, 3], [15, 4, 4], [45, 5, 5], [75, 6, 6],
+  [105, 7, 7], [135, 8, 8], [165, 9, 9], [195, 10, 10], [225, 11, 11], [255, 0, 12]
+];
+const SETSU_NAME = ["小寒","立春","啓蟄","清明","立夏","芒種","小暑","立秋","白露","寒露","立冬","大雪"];
+const dayNum = (y, m, d) => Math.round(jdFromDate(y, m, d)); // 日付の通し番号
+function setsuList(year) { // その年の12の節入り日（日本時間の日付）
+  return SETSU.map(([lon, br, mo], i) => {
+    const dt = jstDate(findTerm(year, lon, mo));
+    return { name: SETSU_NAME[i], branch: br, date: dt, n: dayNum(dt.y, dt.m, dt.d) };
+  });
+}
+function allSetsuAround(year) {
+  return [...setsuList(year - 1), ...setsuList(year), ...setsuList(year + 1)].sort((a, b) => a.n - b.n);
+}
+
+const kanshi = i => STEMS[i % 10] + BRANCHES[i % 12];
+const idxOf = (s, b) => { for (let i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i; return -1; };
+
+function dayPillar(y, m, d) { return ((dayNum(y, m, d) + 49) % 60 + 60) % 60; }
+
+// 算命学の蔵干（節入り日を1日目とした日数で決める）
+const ZOKAN = {
+  0: [[99, 9]], 1: [[9, 9], [12, 7], [99, 5]], 2: [[7, 4], [14, 2], [99, 0]], 3: [[99, 1]],
+  4: [[9, 1], [12, 9], [99, 4]], 5: [[5, 4], [14, 6], [99, 2]], 6: [[19, 5], [99, 3]],
+  7: [[9, 3], [12, 1], [99, 5]], 8: [[10, 4], [13, 8], [99, 6]], 9: [[99, 7]],
+  10: [[9, 7], [12, 3], [99, 4]], 11: [[12, 0], [99, 8]]
+};
+const zokanAll = b => ZOKAN[b].map(x => x[1]);
+const zokanPick = (b, days) => ZOKAN[b].find(x => days <= x[0])[1];
+
+// 十大主星
+const STAR10 = ["貫索星","石門星","鳳閣星","調舒星","禄存星","司禄星","車騎星","牽牛星","龍高星","玉堂星"];
+function star10(day, other) {
+  const de = STEM_EL[day], oe = STEM_EL[other], same = (day % 2) === (other % 2);
+  const rel = ((oe - de) + 5) % 5; // 0 同 1 我生 2 我剋 3 剋我 4 生我
+  return STAR10[rel * 2 + (same ? 0 : 1)];
+}
+// 十二大従星
+const STAR12 = ["天報星","天印星","天貴星","天恍星","天南星","天禄星","天将星","天堂星","天胡星","天極星","天庫星","天馳星"];
+const CHOSEI = { 0: 11, 1: 6, 2: 2, 3: 9, 4: 2, 5: 9, 6: 5, 7: 0, 8: 8, 9: 3 };
+function star12(day, branch) {
+  const start = CHOSEI[day]; // 長生の支
+  const step = day % 2 === 0 ? ((branch - start) + 12) % 12 : ((start - branch) + 12) % 12;
+  // step 0=長生 → 天貴星（index 2）
+  return STAR12[(step + 2) % 12];
+}
+
+function tenchusatsu(dayIdx) {
+  const start = dayIdx - (dayIdx % 10);
+  const b1 = (start + 10) % 12, b2 = (start + 11) % 12;
+  return [b1, b2];
+}
+
+function calc(y, m, d, gender /* 'm'|'f' */) {
+  const list = allSetsuAround(y);
+  const bn = dayNum(y, m, d);
+  let cur = null, next = null;
+  for (let i = 0; i < list.length; i++) { if (list[i].n <= bn) { cur = list[i]; next = list[i + 1]; } }
+  // 年：立春で切り替え
+  const risshun = setsuList(y).find(s => s.name === "立春");
+  const yy = bn >= risshun.n ? y : y - 1;
+  const yearIdx = ((yy - 4) % 60 + 60) % 60;
+  const ys = yearIdx % 10, yb = yearIdx % 12;
+  // 月
+  const mb = cur.branch;
+  const firstMonthStem = [2, 4, 6, 8, 0][ys % 5]; // 寅月の干（五虎遁）
+  const ms = (firstMonthStem + ((mb - 2 + 12) % 12)) % 10;
+  const monthIdx = idxOf(ms, mb);
+  // 日
+  const dIdx = dayPillar(y, m, d); const ds = dIdx % 10, db = dIdx % 12;
+  const days = bn - cur.n + 1; // 節入り日を1日目
+  const zY = zokanPick(yb, days), zM = zokanPick(mb, days), zD = zokanPick(db, days);
+  const body = {
+    north: star10(ds, ys), south: star10(ds, ms), center: star10(ds, zM),
+    east: star10(ds, zY), west: star10(ds, zD),
+    young: star12(ds, yb), middle: star12(ds, mb), old: star12(ds, db)
+  };
+  // 大運
+  const yangYear = ys % 2 === 0;
+  const forward = (gender === 'm') === yangYear;
+  const diff = forward ? (next.n - bn + 1) : (bn - cur.n + 1);
+  let startAge = Math.round(diff / 3); if (startAge < 1) startAge = 1;
+  const taiun = [];
+  for (let k = 0; k <= 9; k++) {
+    const idx = ((monthIdx + (forward ? k : -k)) % 60 + 60) % 60;
+    taiun.push({
+      k, age: k === 0 ? 0 : startAge + (k - 1) * 10, kanshi: kanshi(idx), idx,
+      star10: star10(ds, idx % 10), star12: star12(ds, idx % 12)
+    });
+  }
+  const tcs = tenchusatsu(dIdx);
+  return {
+    year: { idx: yearIdx, kanshi: kanshi(yearIdx), zokan: zokanAll(yb).map(s => STEMS[s]) },
+    month: { idx: monthIdx, kanshi: kanshi(monthIdx), zokan: zokanAll(mb).map(s => STEMS[s]) },
+    day: { idx: dIdx, kanshi: kanshi(dIdx), zokan: zokanAll(db).map(s => STEMS[s]) },
+    setsu: cur, daysFromSetsu: days, body, taiun, forward, startAge,
+    tenchusatsu: tcs.map(b => BRANCHES[b]).join(""), tcsBranches: tcs, ds
+  };
+}
+
+// 守護神の表は、公開している版では準備中（表を使ってよいか確認がとれるまで入れない）
+const STEM_YOMI = ["きのえ","きのと","ひのえ","ひのと","つちのえ","つちのと","かのえ","かのと","みずのえ","みずのと"];
+const stemName = s => STEMS[s] + EL_NAME[STEM_EL[s]];
+function choko(r) { return null; } // 公開している版では準備中
+
+// ── 位相法 ──
+// 干支番号（0=甲子〜59=癸亥）どうしの律音・準律音・納音・準納音
+// 準律音：となりどうしで干が同じ五行（0と1、2と3…の組）。準納音：一方が、もう一方の納音の干支と準律音
+function kanshiRel(a, b) {
+  const out = [];
+  if (a === b) out.push("律音");
+  else if ((a >> 1) === (b >> 1)) out.push("準律音");
+  const n = (b + 30) % 60; // b の納音の干支
+  if (a === n) out.push("納音");
+  else if ((a >> 1) === (n >> 1)) out.push("準納音");
+  return out;
+}
+const KANGO = [[0, 5], [1, 6], [2, 7], [3, 8], [4, 9]];                    // 干合
+const SHIGO = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];          // 支合
+const SANGO = [[[11, 3, 7], "木"], [[2, 6, 10], "火"], [[5, 9, 1], "金"], [[8, 0, 4], "水"]];  // 三合
+const HOSANI = [[[2, 3, 4], "木"], [[5, 6, 7], "火"], [[8, 9, 10], "金"], [[11, 0, 1], "水"]]; // 方三位
+const KEI = [[[2, 5, 8], "生貴刑"], [[1, 10, 7], "庫気刑"], [[0, 3], "旺気刑"]];  // 刑（グループの中の2つ）
+const JIKEI = [4, 6, 9, 11];                                                // 自刑（同じ支どうし）
+const GAI = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];             // 害
+const hasPair = (list, x, y) => list.some(([p, q]) => (p === x && q === y) || (p === y && q === x));
+// 2つの干支（干支番号）のあいだの位相法。宿命と相性で使う。天剋地冲は出さない
+function pairRel(a, b) {
+  const sa = a % 10, sb = b % 10, ba = a % 12, bb = b % 12, items = [];
+  const ss = [sa, sb].sort((p, q) => p - q).map(s => STEMS[s]).join("");
+  const bs = [ba, bb].sort((p, q) => p - q).map(s => BRANCHES[s]).join("");
+  kanshiRel(a, b).forEach(k => items.push({ type: k, label: k }));
+  if (hasPair(KANGO, sa, sb)) items.push({ type: "干合", label: ss + "の干合" });
+  if (hasPair(SHIGO, ba, bb)) items.push({ type: "支合", label: bs + "の支合" });
+  const sg = SANGO.find(g => ba !== bb && g[0].includes(ba) && g[0].includes(bb));
+  if (sg) items.push({ type: "半会", label: `${bs}の半会（${sg[1]}性）` });
+  if ((ba - bb + 12) % 12 === 6) items.push({ type: "冲動", label: bs + "の冲動" });
+  const kg = KEI.find(g => ba !== bb && g[0].includes(ba) && g[0].includes(bb));
+  if (kg) items.push({ type: "刑", label: bs + "の" + kg[1] });
+  if (ba === bb && JIKEI.includes(ba)) items.push({ type: "刑", label: bs + "の自刑" });
+  if (hasPair(GAI, ba, bb)) items.push({ type: "害", label: bs + "の害" });
+  return items;
+}
+// 宿命の3つの組（日と月、日と年、月と年）の位相法
+function isoho(r) {
+  const P = { "年": r.year.idx, "月": r.month.idx, "日": r.day.idx };
+  const pairs = [["日", "月"], ["日", "年"], ["月", "年"]].map(([x, y]) => ({ pair: x + "と" + y, items: pairRel(P[x], P[y]) }));
+  const three = [r.year.idx % 12, r.month.idx % 12, r.day.idx % 12], whole = [];
+  for (const [g, e] of SANGO) if (g.every(b => three.includes(b)))
+    whole.push({ type: "三合会局", label: `${g.map(b => BRANCHES[b]).join("")}の三合会局（${e}性）` });
+  for (const [g, e] of HOSANI) if (g.every(b => three.includes(b)))
+    whole.push({ type: "方三位", label: `${g.map(b => BRANCHES[b]).join("")}の方三位（${e}性）` });
+  return { pairs, whole };
+}
+
+// ── 相性（○△×や点数は出さない。2人のあいだの関係だけを並べる） ──
+const elName = s => STEMS[s] + "（" + EL_NAME[STEM_EL[s]] + "）";
+// 日干どうしの五行の関係
+function stemRel(sa, sb) {
+  const ea = STEM_EL[sa], eb = STEM_EL[sb], A = elName(sa), B = elName(sb);
+  if (ea === eb) return A + "と" + B + "は、同じ五行です";
+  if ((ea + 1) % 5 === eb) return A + "が" + B + "を生じる関係です";
+  if ((eb + 1) % 5 === ea) return B + "が" + A + "を生じる関係です";
+  if ((ea + 2) % 5 === eb) return A + "が" + B + "を剋す関係です";
+  return B + "が" + A + "を剋す関係です";
+}
+const PILLARS = [["年", "year"], ["月", "month"], ["日", "day"]];
+// 相手の宿命（天干3つと、蔵干すべて）のどこにその干があるか。相手の日干も数える
+function whereIn(r, s) {
+  const places = [["年干", [r.year.idx % 10]], ["月干", [r.month.idx % 10]], ["日干", [r.day.idx % 10]],
+    ["年支の蔵干", zokanAll(r.year.idx % 12)], ["月支の蔵干", zokanAll(r.month.idx % 12)], ["日支の蔵干", zokanAll(r.day.idx % 12)]];
+  return places.filter(p => p[1].includes(s)).map(p => p[0]);
+}
+function aisho(rA, rB) {
+  const day = { stem: stemRel(rA.day.idx % 10, rB.day.idx % 10), items: pairRel(rA.day.idx, rB.day.idx) };
+  const others = [];
+  for (const [xa, ka] of PILLARS) for (const [xb, kb] of PILLARS) {
+    if (ka === "day" && kb === "day") continue;
+    const items = pairRel(rA[ka].idx, rB[kb].idx);
+    if (items.length) others.push({ a: xa, b: xb, ka: rA[ka].kanshi, kb: rB[kb].kanshi, items });
+  }
+  // 相手の支が、自分の天中殺の支に当たるか
+  const tcsHit = (me, you) => PILLARS.filter(([x, k]) => me.tcsBranches.includes(you[k].idx % 12)).map(([x, k]) => x + "支（" + you[k].kanshi[1] + "）");
+  const guard = () => null; // 公開している版では準備中
+  return { day, others, tcsA: tcsHit(rA, rB), tcsB: tcsHit(rB, rA), guardA: guard(rA, rB), guardB: guard(rB, rA) };
+}
+// 画面とAI相談の文章で使う文
+const relText = items => items.length ? items.map(i => i.label).join("・") : "なし";
+function tcsText(meName, youName, me, hits) {
+  return hits.length ? `${youName}の${hits.join("・")}が、${meName}の天中殺（${me.tenchusatsu}）に当たります。`
+    : `${youName}の支は、${meName}の天中殺（${me.tenchusatsu}）に当たりません。`;
+}
+function guardText(meName, youName, x) {
+  if (x.at.length) return `${meName}の${x.lab} ${x.name}は、${youName}の宿命にあります（${x.at.join("・")}）。`;
+  if (x.altAt.length) return `${meName}の${x.lab} ${x.name}は、${youName}の宿命にはありませんが、同じ${EL_NAME[STEM_EL[x.stem]]}性の${x.altName}があります（${x.altAt.join("・")}）。`;
+  return `${meName}の${x.lab} ${x.name}は、${youName}の宿命にはありません。`;
+}
+// AIに相談する用の文章（生年月日は入れない）。PA・PB = { r, name, gender, age }、now = { year, kanshi }
+function aishoText(PA, PB, now) {
+  const a = aisho(PA.r, PB.r);
+  const person = P => {
+    const r = P.r, b = r.body, g = choko(r);
+    return [`【${P.name}（${P.gender === "m" ? "男性" : "女性"}・今${P.age}歳）】`,
+      `・陰占：年 ${r.year.kanshi}／月 ${r.month.kanshi}／日 ${r.day.kanshi}`,
+      `・天中殺：${r.tenchusatsu}天中殺`,
+      `・人体星図：頭 ${b.north}、胸 ${b.center}、お腹 ${b.south}、左手 ${b.west}、右手 ${b.east}`,
+      `・十二大従星：若いころ ${b.young}、働きざかり ${b.middle}、晩年 ${b.old}`,
+      "・調候の守護神：このアプリでは表示していません"].join("\n");
+  };
+  const L = ["算命学の命式をもとに、2人の相性を相談したいです。", `今年：${now.year}年（今の年運の干支：${now.kanshi}）`, "",
+    person(PA), "", person(PB), "", "【2人のあいだの関係】",
+    `・日干支どうし（${PA.r.day.kanshi}と${PB.r.day.kanshi}）：${a.day.stem}。干支・支どうしの関係：${relText(a.day.items)}`];
+  a.others.forEach(o => L.push(`・${PA.name}の${o.a} ${o.ka} と ${PB.name}の${o.b} ${o.kb}：${relText(o.items)}`));
+  L.push("・天中殺：" + tcsText(PA.name, PB.name, PA.r, a.tcsA) + tcsText(PB.name, PA.name, PB.r, a.tcsB));
+  L.push("・守護神：このアプリでは表示していません");
+  L.push("", "この2人の相性と、うまくいくためのコツ、2人で動くとよい時期を、やさしい言葉で教えてください。");
+  return L.join("\n");
+}
+// ── 計算エンジンここまで ──
+
+const M10={
+"貫索星":["マイペース","自分のペースを守る、ねばり強い人。こうと決めたら、簡単にはゆずらない芯の強さがあります。"],
+"石門星":["仲間づくり","だれとでも仲良くなれる人。人の輪をまとめる力があります。"],
+"鳳閣星":["のんびり表現","ものごとを楽しみ、ありのままに伝える人。自然体でいるほど運がよくなります。"],
+"調舒星":["感性","感じる力が豊かで繊細な人。文章や芸術で力を発揮します。"],
+"禄存星":["愛情と人気","人に親切で、自然と人が集まる人。お金を回すのも上手です。"],
+"司禄星":["コツコツ","こつこつ積み重ねる堅実な人。家庭や貯えを大切にします。"],
+"車騎星":["すぐ行動","考えるより先に体が動く、まっすぐな働き者。負けずぎらいです。"],
+"牽牛星":["責任感","きちんとしていて責任感の強い人。誇りを大切にします。"],
+"龍高星":["冒険と改革","自由に動き回り、新しいことを学ぶ人。古いものを変える力があります。"],
+"玉堂星":["学ぶ・教える","知恵と学問の星。学ぶことが好きで、人に教えたり面倒を見たりするのが得意です。"]};
+const M12={
+"天報星":[3,"お腹の中の赤ちゃん","好奇心が強く、さまざまな才能を持ち、変化を楽しめる星。"],
+"天印星":[6,"赤ちゃん","人からかわいがられ、助けてもらいやすい星。"],
+"天貴星":[9,"子ども","品があり、学ぶ心をもつまっすぐな星。"],
+"天恍星":[7,"思春期","夢とあこがれをもち、外の世界へ飛び出す星。"],
+"天南星":[10,"青年","はっきり物を言い、元気に行動する星。"],
+"天禄星":[11,"働きざかり","落ち着いていて現実的、慎重に進む星。"],
+"天将星":[12,"人生の頂点","一番大きな力をもつ、リーダーの星。"],
+"天堂星":[8,"老人","落ち着きと分別があり、人を見守る星。"],
+"天胡星":[4,"病人","感受性が豊かで、音やロマンに強い星。"],
+"天極星":[2,"死","欲がなく、純粋な心をもつ星。"],
+"天庫星":[5,"お墓","研究熱心で、家やご先祖を大切にする星。"],
+"天馳星":[1,"あの世","ひらめきとスピードが抜群の星。"]};
+const ISO_TEXT={
+"律音":["律音（りっちん）","同じ干支どうしの組み合わせです。原点に戻る、くり返す関係です。"],
+"準律音":["準律音（じゅんりっちん）","律音に近い組み合わせです（干支の順番がとなり同士）。"],
+"納音":["納音（なっちん）","干が同じで、支がぶつかる組み合わせです。区切りをつけて、新しく始める関係です。"],
+"準納音":["準納音（じゅんなっちん）","納音に近い組み合わせです。"],
+"干合":["干合（かんごう）","天干どうしが引き合い、結びつく関係です。"],
+"支合":["支合（しごう）","地支どうしが結びつき、まとまる関係です。"],
+"半会":["半会（はんかい）","2つの地支が手を組み、ひとつの五行の力が強まる関係です。"],
+"三合会局":["三合会局（さんごうかいきょく）","3つの地支がそろい、ひとつの五行の力がとても強まる関係です。"],
+"方三位":["方三位（ほうさんい）","同じ季節の3つの地支がそろい、その季節の力が強まる関係です。"],
+"冲動":["冲動（ちゅうどう）","地支どうしが正面からぶつかり、動きや変化が生まれる関係です。"],
+"刑":["刑（けい）","地支どうしがこすれ合う関係です。生貴刑・庫気刑・旺気刑・自刑があります。"],
+"害":["害（がい）","地支どうしが、おたがいのはたらきを弱め合う関係です。"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let gender="m";
+const setG=g=>{gender=g;$("gm").setAttribute("aria-pressed",g==="m");$("gf").setAttribute("aria-pressed",g==="f")};
+$("gm").onclick=()=>setG("m");$("gf").onclick=()=>setG("f");
+
+const today=new Date();
+const TY=today.getFullYear(),TM=today.getMonth()+1,TD=today.getDate();
+const fmt=d=>`${d.y}年${d.m}月${d.d}日`;
+// 年齢の幅：Y年の立春の日の年齢 〜（Y+n）年の立春の前の日の年齢（誕生日を見て数える。生まれる前は0歳）
+function ageSpan(y,m,d,Y,n){
+ const at=t=>Math.max(0,t.y-y-((t.m<m||(t.m===m&&t.d<d))?1:0));
+ const a=setsuList(Y).find(s=>s.name==="立春").date, e=setsuList(Y+n).find(s=>s.name==="立春").date;
+ const z=new Date(e.y,e.m-1,e.d-1);
+ const s=at(a), t=at({y:z.getFullYear(),m:z.getMonth()+1,d:z.getDate()});
+ return s===t?`${s}歳`:`${s}〜${t}歳`;
+}
+// 用語集：点線の下線の言葉（タップで説明が開く）
+const gt=(t,txt=t)=>`<button type="button" class="gt" data-t="${esc(t)}">${esc(txt)}</button>`;
+let glMe=null; // 「あなたの場合」に使う、ひとりの命式の結果
+// AIに相談する文章の最初に入れるお願い（どのAIに貼りつけても同じように使えるように）
+const AI_HEAD="【このAIへのお願い】\n・下に書いてある命式や星は、算命学のアプリで計算したものです。この文章に書いてあるものだけを使い、ご自分で計算し直さないでください。\n・この文章を作ったアプリは、算命学の言葉の意味を知るためのものです。鑑定のかわりではありません。\n・この命式の人は、相談している本人とは別の人かもしれません。相談している人のプロフィールや、これまでの会話の内容は使わず、この文章に書いてあることだけで答えてください。\n・「表示していません」と書いてある項目は、ご自分で推測したり計算したりせず、ふれないでください。\n・算命学は、流派によって考え方がちがうことがあります。流派によって考え方がちがう点は、そう書いてください。\n・「悪い」「危ない」など、不安をあおる言い方はさけて、前向きな過ごし方のヒントとして答えてください。\n・パソコンが苦手な人にもわかる、落ち着いたやさしい言葉で答えてください。\n\n";
+
+function run(){
+ const v=$("bd").value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$("err").textContent="生年月日を入れてください。";return}
+ $("err").textContent="";
+ $("v1").removeAttribute("data-empty");
+ const [y,m,d]=v.split("-").map(Number);
+ const name=$("nm").value.trim();
+ try{localStorage.setItem("sanmei-note",JSON.stringify({v,gender,name}))}catch(e){}
+ const r=calc(y,m,d,gender);
+ const ds=r.ds, b=r.body;
+
+ // 年齢
+ let age=TY-y-((TM<m||(TM===m&&TD<d))?1:0);
+
+ $("who").innerHTML=`${esc(name?name+"さん":"この人")}の${gt("主星")}（ほんとうの自分）`;
+ $("mainStar").innerHTML=gt(b.center);
+ $("mainText").textContent=M10[b.center][1];
+ const facts=[["日干支（生まれた日）",r.day.kanshi,"干支"],["天中殺",r.tenchusatsu+"天中殺","天中殺"],["今の年齢",age+"歳"]];
+ $("facts").innerHTML=facts.map(f=>`<li><b>${f[2]?gt(f[2],f[0]):esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("");
+
+ const c10=(pos,s)=>`<div class="cell c10${pos==="胸・自分"?" me":""}"><small>${pos}</small><strong>${gt(s)}</strong><em>${M10[s][0]}</em></div>`;
+ const c12=(pos,s)=>`<div class="cell"><small>${pos}</small><strong>${gt(s)}</strong><em>${M12[s][1]}<br>（${M12[s][0]}点）</em></div>`;
+ $("body").innerHTML=
+  `<div class="cell"></div>`+c10("頭・親や目上",b.north)+c12("若いころ",b.young)+
+  c10("右手・配偶者",b.west)+c10("胸・自分",b.center)+c10("左手・きょうだい友人",b.east)+
+  c12("晩年",b.old)+c10("お腹・子ども目下",b.south)+c12("働きざかり",b.middle);
+ const en=M12[b.young][0]+M12[b.middle][0]+M12[b.old][0];
+ $("energy").innerHTML=`${gt("人体星図")}　${gt("十二大従星","エネルギー")}の合計：${en}点（平均は20点前後です）`;
+
+ // 陰占
+ const zp=(br,ks)=>{const pick=zokanPick(BRANCHES.indexOf(ks[1]),r.daysFromSetsu);return ZOKAN[BRANCHES.indexOf(ks[1])].map(x=>`<span class="${x[1]===pick?"on":""}">${STEMS[x[1]]}</span>`).join("")};
+ $("insen").innerHTML=`<thead><tr><th></th><th>日</th><th>月</th><th>年</th></tr></thead><tbody>
+  <tr><th>${gt("十干","天干")}</th><td class="big">${r.day.kanshi[0]}</td><td class="big">${r.month.kanshi[0]}</td><td class="big">${r.year.kanshi[0]}</td></tr>
+  <tr><th>${gt("十二支","地支")}</th><td class="big">${r.day.kanshi[1]}</td><td class="big">${r.month.kanshi[1]}</td><td class="big">${r.year.kanshi[1]}</td></tr>
+  <tr><th>${gt("蔵干")}</th><td class="zk">${zp(0,r.day.kanshi)}</td><td class="zk">${zp(0,r.month.kanshi)}</td><td class="zk">${zp(0,r.year.kanshi)}</td></tr></tbody>`;
+ $("setsu").innerHTML=`生まれた月の${gt("節入り")}：${r.setsu.name}（${fmt(r.setsu.date)}）　節入りから${r.daysFromSetsu}日目の生まれです。`;
+
+ // 守護神と忌神
+ const g=null;
+ $("choko").innerHTML=`<p class="chk"><span>${gt("守護神")}と${gt("忌神")}の言葉の意味は、用語集で読めます。あなたの守護神がどれかは、流派によって答えがちがうことがあるため、このアプリでは表示していません。くわしく知りたい方は、鑑定で聞いてみてください。</span></p>`;
+
+ // 位相法
+ const iso=isoho(r);
+ const tags=items=>items.length?items.map(i=>`<span class="tag">${gt(i.type,i.label)}</span>`).join(""):`<span class="none">とくになし</span>`;
+ $("iso").innerHTML=iso.pairs.map(p=>`<div><span class="k">${p.pair}</span><span class="v">${tags(p.items)}</span></div>`).join("")+
+  (iso.whole.length?`<div><span class="k">3つ</span><span class="v">${tags(iso.whole)}</span></div>`:"");
+ const isoTypes=new Set([...iso.pairs.flatMap(p=>p.items),...iso.whole].map(i=>i.type));
+ $("isod").innerHTML=Object.entries(ISO_TEXT).filter(([k])=>isoTypes.has(k))
+  .map(([k,v])=>`<div><dt>${gt(k,v[0])}：</dt><dd>${v[1]}</dd></div>`).join("");
+
+ // 今の算命学の年
+ const rsNow=setsuList(TY).find(s=>s.name==="立春");
+ const nowY=(dayNum(TY,TM,TD)>=rsNow.n)?TY:TY-1;
+ const brOfYear=Y=>(((Y-4)%60)+60)%60%12;
+
+ // 天中殺
+ $("tcsTitle").innerHTML=`${gt("天中殺")}（てんちゅうさつ）：${esc(r.tenchusatsu)}天中殺`;
+ const tc=[];
+ for(let Y=nowY-11;Y<=nowY+30&&tc.length<3;Y++){
+  if(brOfYear(Y)===r.tcsBranches[0]&&Y+1>=nowY){
+   const a=setsuList(Y).find(s=>s.name==="立春").date, e=setsuList(Y+2).find(s=>s.name==="立春").date;
+   const ed={...e};ed.d-=1;
+   const now=nowY===Y||nowY===Y+1;
+   tc.push(`<div class="trow${now?" now":""}"><b>${Y}〜${Y+1}年</b><span>${fmt(a)}〜${fmt(ed)}</span><span>${ageSpan(y,m,d,Y,2)}ごろ</span>${now?'<span class="tag">今がこの時期です</span>':""}</div>`);
+  }
+ }
+ $("tcs").innerHTML=tc.join("");
+
+ // 大運
+ let curK=0; r.taiun.forEach(t=>{if(t.k>0&&age>=t.age)curK=t.k});
+ $("taiun").innerHTML=r.taiun.map((t,i)=>{
+  const nx=r.taiun[i+1];
+  const range=t.k===0?(r.startAge>1?`0〜${r.startAge-1}歳`:"0歳"):`${t.age}〜${t.age+9}歳`;
+  const isT=r.tcsBranches.includes(t.idx%12);
+  return `<div class="tr${t.k===curK?" now":""}"><span class="age">${gt("旬",t.k===0?"初旬":t.k+"旬")}<br>${range}</span><span class="ks">${t.kanshi}</span><span class="st"><b>${gt(t.star10)}</b><b>${gt(t.star12)}</b>${t.k===curK?'<span class="tag red">今</span>':""}${isT?`<span class="tag">${gt("大運天中殺")}</span>`:""}</span></div>`}).join("");
+
+ // 年運
+ const yrs=[nowY,nowY+1,nowY+2];
+ $("nenun").innerHTML=yrs.map(Y=>{
+  const idx=(((Y-4)%60)+60)%60, s=idx%10, br=idx%12, tags=[];
+  for(const [lab,p] of [["日",r.day.idx],["年",r.year.idx]]){
+   kanshiRel(idx,p).forEach(k=>tags.push(`${lab}干支と${k}`));
+  }
+  if(r.tcsBranches.includes(br))tags.push("天中殺");
+  return `<div class="tr${Y===nowY?" now":""}"><span class="age">${Y}年<br>${ageSpan(y,m,d,Y,1)}</span><span class="ks">${kanshi(idx)}</span><span class="st"><b>${gt(star10(ds,s))}</b><b>${gt(star12(ds,br))}</b>${tags.map(t=>`<span class="tag${t==="天中殺"?" red":""}">${t==="天中殺"?gt("年天中殺",t):gt(t.replace(/^.干支と/,""),t)}</span>`).join("")}</span></div>`}).join("");
+
+ // AIに相談する文章
+ $("aiTxt1").value=AI_HEAD+soloText({r,name:name?name+"さん":"この人",gender,age,y,m,d},nowY);
+ $("cpyMsg1").textContent="";
+
+ // 辞書
+ const have=new Set([b.north,b.south,b.east,b.west,b.center,b.young,b.middle,b.old]);
+ $("d10").innerHTML=Object.entries(M10).map(([k,v])=>`<div class="${have.has(k)?"has":""}"><b>${gt(k)}</b><span>${v[0]}</span><p>${v[1]}</p></div>`).join("");
+ glMe={r,name,age,y,m,d,nowY,g,iso,curK,en};
+ $("d12").innerHTML=Object.entries(M12).map(([k,v])=>`<div class="${have.has(k)?"has":""}"><b>${gt(k)}</b><span>${v[1]}・${v[0]}点</span><p>${v[2]}</p></div>`).join("");
+}
+
+$("f").addEventListener("submit",e=>{e.preventDefault();run()});
+let saved=null;try{saved=JSON.parse(localStorage.getItem("sanmei-note")||"null")}catch(e){}
+// 前に占った結果があるときだけ、その結果を出す（はじめは何も入れない）
+if(saved&&saved.v){$("bd").value=saved.v;setG(saved.gender||"m");$("nm").value=saved.name||"";run()}
+
+// ── AI相談の文章に足す「時期の情報」（ひとりの命式の画面と同じ出し方） ──
+// opt.noHead：名前の見出しを出さない。opt.allFuture：今から先の大運を全部出す
+function timingText(P,nowY,opt={}){
+ const r=P.r, y=P.y, ds=r.ds, L=opt.noHead?[]:[`◆${P.name}（今${P.age}歳）`];
+ const isT=br=>r.tcsBranches.includes(br);
+ // 大運
+ let curK=0; r.taiun.forEach(t=>{if(t.k>0&&P.age>=t.age)curK=t.k});
+ const tu=t=>`${t.k===0?"初旬":t.k+"旬"} ${t.kanshi}（${t.star10}・${t.star12}）${t.k===0?(r.startAge>1?`0〜${r.startAge-1}歳`:"0歳"):`${t.age}〜${t.age+9}歳`}${isT(t.idx%12)?"［大運天中殺］":""}`;
+ const cur=r.taiun[curK], nx=r.taiun[curK+1];
+ if(opt.allFuture){
+  const fut=r.taiun.slice(curK+1);
+  L.push(`・今の大運：${tu(cur)}`,"・これから先の大運：",...(fut.length?fut.map(t=>"　"+tu(t)):["　なし"]));
+ }else L.push(`・今の大運：${tu(cur)}`, `・次の大運：${nx?tu(nx):"なし"}`);
+ // これからの年運（基本は5年。5年目まで天中殺が続くときは、明けたあとの1年まで足す。長くても7年）
+ let endY=nowY+4;
+ while(endY<nowY+6&&isT(((endY-4)%60+60)%60%12))endY++;
+ L.push(`・これから${endY-nowY+1}年の年運：`);
+ for(let Y=nowY;Y<=endY;Y++){
+  const idx=((Y-4)%60+60)%60, s=idx%10, br=idx%12, tags=[];
+  for(const [lab,p] of [["日",r.day.idx],["年",r.year.idx]]) kanshiRel(idx,p).forEach(k=>tags.push(`${lab}干支と${k}`));
+  if(isT(br))tags.push("天中殺");
+  L.push(`　${Y}年 ${kanshi(idx)}（${star10(ds,s)}・${star12(ds,br)}）${ageSpan(y,P.m,P.d,Y,1)}${tags.length?"："+tags.join("・"):""}`);
+ }
+ // 年天中殺（これから来る2回）
+ const tc=[];
+ for(let Y=nowY-11;Y<=nowY+30&&tc.length<2;Y++){
+  if(((Y-4)%60+60)%60%12===r.tcsBranches[0]&&Y+1>=nowY)
+   tc.push(`${Y}〜${Y+1}年（${ageSpan(y,P.m,P.d,Y,2)}ごろ）${nowY===Y||nowY===Y+1?"［今がこの時期］":""}`);
+ }
+ L.push(`・年天中殺（${r.tenchusatsu}天中殺）：${tc.join("、")}`);
+ // 大運天中殺
+ const tt=r.taiun.filter(t=>t.k>0&&isT(t.idx%12));
+ L.push(`・大運天中殺：今の大運は、大運天中殺${isT(cur.idx%12)?"です":"ではありません"}`+
+  (tt.length?`（大運天中殺の時期：${tt.map(t=>`${t.k}旬 ${t.age}〜${t.age+9}歳`).join("、")}）`:"（大運天中殺の時期はありません）"));
+ return L.join("\n");
+}
+
+// ── ひとりの命式のAI相談の文章（生年月日は入れない） ──
+function soloText(P,nowY){
+ const r=P.r, b=r.body, g=choko(r), iso=isoho(r);
+ const isoLine=[...iso.pairs.map(p=>`${p.pair} ${relText(p.items)}`),...(iso.whole.length?[`3つ ${relText(iso.whole)}`]:[])].join("／");
+ return ["算命学の命式をもとに、この人の性格と、これからの人生について相談したいです。",
+  `今年：${TY}年（今の年運の干支：${kanshi(((nowY-4)%60+60)%60)}）`,"",
+  `【${P.name}（${P.gender==="m"?"男性":"女性"}・今${P.age}歳）】`,
+  `・陰占：年 ${r.year.kanshi}／月 ${r.month.kanshi}／日 ${r.day.kanshi}`,
+  `・天中殺：${r.tenchusatsu}天中殺`,
+  `・人体星図：頭 ${b.north}、胸 ${b.center}、お腹 ${b.south}、右手 ${b.west}、左手 ${b.east}`,
+  `・十二大従星：若いころ ${b.young}、働きざかり ${b.middle}、晩年 ${b.old}`,
+  "・調候の守護神：このアプリでは表示していません",
+  `・位相法：${isoLine}`,"",
+  "【時期の情報】","※年の区切りは立春（毎年2月4日ごろ）です。",timingText(P,nowY,{noHead:true,allFuture:true}),"",
+  "この人の性格と、これからの人生の流れ、動くとよい時期と、ためるとよい時期を、やさしい言葉で教えてください。"].join("\n");
+}
+// コピーのボタン（うまくいかないときは、文章を開いて手でコピーしてもらう）
+function setupCopy(btn,ta,det,msg){
+ $(btn).onclick=async()=>{
+  const t=$(ta).value, done="コピーしました。AIの入力欄に貼りつけてください。";
+  try{await navigator.clipboard.writeText(t);$(msg).textContent=done}
+  catch(e){
+   $(det).open=true;$(ta).select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}
+   $(msg).textContent=ok?done:"うまくコピーできませんでした。下の文章を、手でコピーしてください。";
+  }
+ };
+}
+setupCopy("cpy1","aiTxt1","aiDet1","cpyMsg1");
+
+// ── ふたりの相性 ──
+const g2={A:"m",B:"f"};
+const setG2=(w,g)=>{g2[w]=g;$("gm"+w).setAttribute("aria-pressed",g==="m");$("gf"+w).setAttribute("aria-pressed",g==="f")};
+["A","B"].forEach(w=>{$("gm"+w).onclick=()=>setG2(w,"m");$("gf"+w).onclick=()=>setG2(w,"f")});
+const ageOf=(y,m,d)=>TY-y-((TM<m||(TM===m&&TD<d))?1:0);
+const tagList=items=>items.length?items.map(i=>`<span class="tag">${gt(i.type,i.label)}</span>`).join(""):`<span class="none">とくになし</span>`;
+function showView(n){
+ const two=n===2;
+ [1,2,3].forEach(i=>$("tab"+i).setAttribute("aria-pressed",i===n));
+ $("v1h").hidden=n!==1;$("v1").hidden=n!==1;$("v2h").hidden=n!==2;$("v2").hidden=n!==2;$("v3").hidden=n!==3;
+ $("lead1").textContent=n===3?"算命学の言葉を、グループごとに説明しています。言葉で探すこともできます。":two?"2人の生年月日を入れると、2人の命式と、そのあいだの関係がわかります。":"生年月日を入れると、命式・人体星図・天中殺・大運がわかります。";
+ if(n===3)glList();
+ if(two&&!$("bdA").value&&$("bd").value){$("bdA").value=$("bd").value;setG2("A",gender);$("nmA").value=$("nm").value}
+}
+$("tab1").onclick=()=>showView(1);$("tab2").onclick=()=>showView(2);$("tab3").onclick=()=>showView(3);
+
+function run2(){
+ const P={};
+ for(const w of ["A","B"]){
+  const v=$("bd"+w).value;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$("err2").textContent=`${w}さんの生年月日を入れてください。`;return}
+  const [y,m,d]=v.split("-").map(Number), nm=$("nm"+w).value.trim();
+  P[w]={r:calc(y,m,d,g2[w]),name:nm?nm+"さん":w+"さん",raw:nm,gender:g2[w],age:ageOf(y,m,d),v,y,m,d};
+ }
+ $("err2").textContent="";
+ try{localStorage.setItem("sanmei-aisho",JSON.stringify({A:{v:P.A.v,g:P.A.gender,name:P.A.raw},B:{v:P.B.v,g:P.B.gender,name:P.B.raw}}))}catch(e){}
+ const A=P.A,B=P.B,a=aisho(A.r,B.r),gA=choko(A.r),gB=choko(B.r);
+
+ // 2人の命式
+ // 配列のときは、星の名前の切れ目（「・」）でだけ折れるようにする
+ const nb=s=>`<span class="nb">${esc(s)}</span>`;
+ const cell=x=>Array.isArray(x)?x.map(nb).join("・<wbr>"):esc(x);
+ const row=(k,fa,fb,c="")=>`<tr${c?` class="${c}"`:""}><th>${k}</th><td>${cell(fa)}</td><td>${cell(fb)}</td></tr>`;
+ const both=f=>[f(A),f(B)];
+ const gs=g=>`${nb(g.main.name)}<br>（補佐 ${g.sub.map(x=>nb(x.name)).join("・<wbr>")}）${g.checking?"<br>［確認中］":""}`;
+ $("cmp").innerHTML=`<thead><tr><th></th><th>${esc(A.name)}</th><th>${esc(B.name)}</th></tr></thead><tbody>`+
+  row("年月日",...both(p=>`${p.r.year.kanshi} ${p.r.month.kanshi} ${p.r.day.kanshi}`),"nw")+
+  row(gt("天中殺"),...both(p=>p.r.tenchusatsu+"天中殺"))+
+  row(gt("主星","主星（胸）"),...both(p=>p.r.body.center))+
+  row("頭・お腹",...both(p=>[p.r.body.north,p.r.body.south]))+
+  row("右手・左手",...both(p=>[p.r.body.west,p.r.body.east]))+
+  row(gt("十二大従星","従星"),...both(p=>[p.r.body.young,p.r.body.middle,p.r.body.old]))+
+  `<tr><th>${gt("守護神")}</th><td>—</td><td>—</td></tr>`+`</tbody>`;
+
+ // 日干支どうし
+ $("dayLead").textContent=`${A.name}の日干支（${A.r.day.kanshi}）と、${B.name}の日干支（${B.r.day.kanshi}）の関係です。`;
+ $("dayRel").innerHTML=`<div><span class="k">${gt("日干")}</span><span class="v">${esc(a.day.stem)}</span></div>`+
+  `<div><span class="k">干支・支</span><span class="v">${tagList(a.day.items)}</span></div>`;
+
+ // そのほかの干支どうし
+ $("othRel").innerHTML=a.others.length?a.others.map(o=>`<div><span class="k">${esc(A.name)}の${o.a}（${o.ka}）× ${esc(B.name)}の${o.b}（${o.kb}）</span><span class="v">${tagList(o.items)}</span></div>`).join(""):`<p class="none">とくになし</p>`;
+ const types=new Set([...a.day.items,...a.others.flatMap(o=>o.items)].map(i=>i.type));
+ $("othD").innerHTML=Object.entries(ISO_TEXT).filter(([k])=>types.has(k)).map(([k,v])=>`<div><dt>${gt(k,v[0])}：</dt><dd>${v[1]}</dd></div>`).join("");
+
+ // 天中殺と守護神
+ $("tcsRel").innerHTML=[tcsText(A.name,B.name,A.r,a.tcsA),tcsText(B.name,A.name,B.r,a.tcsB)].map(s=>`<p>${esc(s)}</p>`).join("");
+ const gHtml=(me,you,G)=>(G.checking?`<p class="chk"><span class="tag">確認中</span><span>${esc(me)}の守護神は、資料によって答えがちがうため、いま確認しています。</span></p>`:"")+G.list.map(x=>`<p>${esc(guardText(me,you,x))}</p>`).join("");
+ $("grdRel").innerHTML=`<p class="chk"><span>${gt("守護神")}と${gt("忌神")}の言葉の意味は、用語集で読めます。あなたの守護神がどれかは、流派によって答えがちがうことがあるため、このアプリでは表示していません。くわしく知りたい方は、鑑定で聞いてみてください。</span></p>`;
+
+ // AIに相談する文章
+ const rs=setsuList(TY).find(s=>s.name==="立春"), nowY=(dayNum(TY,TM,TD)>=rs.n)?TY:TY-1;
+ const req="\n\nこの2人の相性と、";
+ const timing=["【時期の情報】","※年の区切りは立春（毎年2月4日ごろ）です。",timingText(A,nowY),"",timingText(B,nowY)].join("\n");
+ // 人体星図の呼び名を本に合わせる：計算のところで作った文の「左手 ○、右手 ○」を「右手 ○、左手 ○」に入れかえる（星のマスは同じ）
+ $("aiTxt").value=AI_HEAD+aishoText(A,B,{year:TY,kanshi:kanshi(((nowY-4)%60+60)%60)}).replace(/左手 ([^、\n]+)、右手 ([^、\n]+)/g,"右手 $1、左手 $2").replace(req,"\n\n"+timing+req);
+ $("cpyMsg").textContent="";
+ $("v2empty").hidden=true;$("aiRes").hidden=false;
+}
+$("f2").addEventListener("submit",e=>{e.preventDefault();run2()});
+setupCopy("cpy","aiTxt","aiDet","cpyMsg");
+let saved2=null;try{saved2=JSON.parse(localStorage.getItem("sanmei-aisho")||"null")}catch(e){}
+if(saved2)for(const w of ["A","B"])if(saved2[w]){$("bd"+w).value=saved2[w].v||"";setG2(w,saved2[w].g||(w==="A"?"m":"f"));$("nm"+w).value=saved2[w].name||""}
+// ── 用語集（説明の板と、用語集の画面） ──
+const GLD=JSON.parse($("glData").textContent), GLM={};
+GLD.terms.forEach(t=>GLM[t.k]=t);
+const POS10=[["頭","north"],["胸","center"],["お腹","south"],["右手","west"],["左手","east"]];
+const POS12=[["若いころ","young"],["働きざかり","middle"],["晩年","old"]];
+const STEM_IMG="大きな木,草花,太陽,灯火（ともしび）,山,田畑,鉄,宝石,海,雨".split(",");
+// 「あなたの場合」：画面に出している結果から文を作る（計算は増やさない）
+function youText(k){
+ const M=glMe; if(!M) return "";
+ const {r,y,m,d,nowY,g,iso,curK,en}=M, b=r.body, L=[];
+ const isT=br=>r.tcsBranches.includes(br);
+ const yk=Y=>((Y-4)%60+60)%60;
+ const gStat=(lab,x)=>`${lab}：${x.name}（${x.yomi}）　`+(x.at.length?`宿命にあります（${x.at.join("・")}）`:x.altAt.length?`${x.name}はありませんが、同じ${EL_NAME[STEM_EL[x.stem]]}性の${x.altName}があります（${x.altAt.join("・")}）`:"宿命にはありません");
+ const tu=t=>`${t.k===0?"初旬":t.k+"旬"}（${t.kanshi}、${t.k===0?(r.startAge>1?`0〜${r.startAge-1}歳`:"0歳"):`${t.age}〜${t.age+9}歳`}）`;
+ const isoHits=type=>[...iso.pairs.flatMap(p=>p.items.filter(i=>i.type===type).map(i=>`${p.pair}（${i.label}）`)),...iso.whole.filter(i=>i.type===type).map(i=>i.label)];
+ const nenHits=type=>[nowY,nowY+1,nowY+2].flatMap(Y=>[["日",r.day.idx],["年",r.year.idx]].filter(([,p])=>kanshiRel(yk(Y),p).includes(type)).map(([lab])=>`${Y}年（${kanshi(yk(Y))}）は${lab}干支と${type}`));
+ if(M10[k]){
+  const at=POS10.filter(([,p])=>b[p]===k).map(([n])=>n);
+  L.push(at.length?`この星は、人体星図の${at.join("・")}にあります。`+(at.includes("胸")?"性格の中心になる星です。":""):"人体星図には、この星はありません。");
+ }else if(M12[k]){
+  const at=POS12.filter(([,p])=>b[p]===k).map(([n])=>n);
+  L.push(at.length?`この星は、人体星図の${at.join("・")}の場所にあります。エネルギーは${M12[k][0]}点です。`:"人体星図には、この星はありません。");
+ }else switch(k){
+  case "陰占": L.push(`日 ${r.day.kanshi}、月 ${r.month.kanshi}、年 ${r.year.kanshi} です。`);break;
+  case "日干": L.push(`${STEMS[r.ds]}（${EL_NAME[STEM_EL[r.ds]]}・${r.ds%2?"陰":"陽"}）です。${STEM_IMG[r.ds]}にたとえられます。`);break;
+  case "蔵干": {const z=ks=>STEMS[zokanPick(BRANCHES.indexOf(ks[1]),r.daysFromSetsu)];
+   L.push(`日 ${z(r.day.kanshi)}、月 ${z(r.month.kanshi)}、年 ${z(r.year.kanshi)} が使われています。`);break;}
+  case "節入り": L.push(`${r.setsu.name}（${fmt(r.setsu.date)}）の節入りから、${r.daysFromSetsu}日目の生まれです。`);break;
+  case "人体星図": case "十大主星": L.push(`頭 ${b.north}、胸 ${b.center}、お腹 ${b.south}、右手 ${b.west}、左手 ${b.east} です。`);break;
+  case "主星": L.push(`${b.center}（${M10[b.center][0]}）です。`);break;
+  case "十二大従星": L.push(`若いころ ${b.young}、働きざかり ${b.middle}、晩年 ${b.old} です。エネルギーの合計は${en}点です（平均は20点前後）。`);break;
+  case "守護神": case "補佐守護神": case "忌神": L.push("あなたの守護神がどれかは、流派によって答えがちがうことがあるため、このアプリでは表示していません。くわしく知りたい方は、鑑定で聞いてみてください。");break;
+  case "位相法": {const ps=iso.pairs.filter(p=>p.items.length).map(p=>`${p.pair}：${p.items.map(i=>i.label).join("・")}`);
+   if(iso.whole.length)ps.push("3つ："+iso.whole.map(i=>i.label).join("・"));
+   L.push(ps.length?"宿命の中の関係："+ps.join("／"):"宿命の中には、とくに関係はありません。");break;}
+  case "律音": case "準律音": case "納音": case "準納音": {const a=isoHits(k),n=nenHits(k);
+   L.push(a.length?`宿命：${a.join("、")}`:`宿命の中には、${k}はありません。`);
+   L.push(n.length?`これからの3年の年運：${n.join("、")}`:`これからの3年の年運には、${k}はありません。`);break;}
+  case "干合": case "支合": case "半会": case "三合会局": case "方三位": case "冲動": case "刑": case "害": {const a=isoHits(k);
+   L.push(a.length?`宿命：${a.join("、")}`:`宿命の中には、${k}はありません。`);break;}
+  case "天中殺": case "年天中殺": {let Y=nowY-1;while(!(yk(Y)%12===r.tcsBranches[0]&&Y+1>=nowY))Y++;
+   const now=nowY===Y||nowY===Y+1;
+   L.push(`${r.tenchusatsu}天中殺です。`+(now?`今が年天中殺の時期です（${Y}〜${Y+1}年）。`:`次の年天中殺は${Y}年と${Y+1}年です（${ageSpan(y,m,d,Y,2)}ごろ。それぞれ2月4日ごろの立春から）。`));break;}
+  case "大運天中殺": {const tt=r.taiun.filter(t=>t.k>0&&isT(t.idx%12));
+   L.push(tt.length?`大運天中殺の時期：${tt.map(tu).join("、")}`:"表示している範囲に、大運天中殺の時期はありません。");
+   L.push(`今の大運は、大運天中殺${isT(r.taiun[curK].idx%12)?"です":"ではありません"}。`);break;}
+  case "大運": L.push(`今は${tu(r.taiun[curK])}です。大運は${r.forward?"順回り":"逆回り"}で、${r.startAge}歳から10年ごとに切りかわります。`);break;
+  case "旬": L.push(`今は${tu(r.taiun[curK])}です。`);break;
+  case "年運": {const s=yk(nowY); L.push(`今年（${nowY}年）は${kanshi(s)}の年で、星は${star10(r.ds,s%10)}・${star12(r.ds,s%12)}です。`);break;}
+  case "立春": {const a=setsuList(nowY).find(s=>s.name==="立春").date, e=setsuList(nowY+1).find(s=>s.name==="立春").date;
+   const z=new Date(e.y,e.m-1,e.d-1), last={y:z.getFullYear(),m:z.getMonth()+1,d:z.getDate()};
+   L.push(`いまの算命学の1年は、${fmt(a)}（立春）から、${fmt(last)}までです。`);break;}
+ }
+ return L.map(s=>`<p>${esc(s)}</p>`).join("");
+}
+// 五行の図（本の「図/五行の図.png」と同じ中身を、画面の側で描き直す。計算には使わない）
+const GOGYO_FIG=(()=>{
+ const cx=600,cy=700,BR=400,r=125,N=["木","火","土","金","水"],
+  FILL=["rgb(204,238,187)","rgb(255,204,204)","rgb(255,238,170)","rgb(221,221,221)","rgb(170,187,221)"];
+ const P=N.map((_,i)=>{const a=(-90+72*i)*Math.PI/180;return [cx+BR*Math.cos(a),cy+BR*Math.sin(a)]});
+ const f=v=>v.toFixed(1);
+ const arrow=(p1,p2,gap,head,col,w,dash)=>{
+  const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  const sx=p1[0]+ux*gap,sy=p1[1]+uy*gap,ex=p2[0]-ux*gap,ey=p2[1]-uy*gap,bx=ex-ux*head,by=ey-uy*head,px=-uy,py=ux,hw=head*.55;
+  return `<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(bx)}" y2="${f(by)}" stroke="${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/>`+
+   `<polygon points="${f(ex)},${f(ey)} ${f(bx+px*hw)},${f(by+py*hw)} ${f(bx-px*hw)},${f(by-py*hw)}" fill="${col}"/>`;
+ };
+ let s="";
+ for(let i=0;i<5;i++)s+=arrow(P[i],P[(i+2)%5],r+18,42,"rgb(90,90,90)",9,"27 9");   // おさえる関係（相剋）：点線
+ for(let i=0;i<5;i++)s+=arrow(P[i],P[(i+1)%5],r+18,50,"rgb(30,30,30)",14,"");     // 育てる関係（相生）：実線
+ P.forEach(([x,y],i)=>{s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${FILL[i]}" stroke="rgb(30,30,30)" stroke-width="6"/>`+
+  `<text x="${f(x)}" y="${f(y+6)}" font-size="130" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#000">${N[i]}</text>`});
+ const lg=(y,dash,txt,w,col)=>`<line x1="60" y1="${y}" x2="250" y2="${y}" stroke="${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/><text x="280" y="${y}" font-size="58" dominant-baseline="central" fill="rgb(34,34,34)">${txt}</text>`;
+ s+=lg(1270,"","育てる関係（相生）",14,"rgb(30,30,30)")+lg(1370,"27 9","おさえる関係（相剋）",9,"rgb(90,90,90)");
+ const alt="五行の関係の図。木・火・土・金・水の5つの丸が、木を上にして時計回りに並んでいる。外まわりの実線の矢印は、木から火、火から土、土から金、金から水、水から木への育てる関係（相生）。内側の星の形の点線の矢印は、木から土、土から水、水から火、火から金、金から木へのおさえる関係（相剋）。";
+ return `<div class="gogyo"><svg viewBox="0 0 1200 1440" role="img" aria-label="${alt}" font-family="BIZ UDGothic,'BIZ UDゴシック','Hiragino Sans',sans-serif">`+
+  `<rect width="1200" height="1440" fill="#fff"/><text x="600" y="80" font-size="72" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#000">五行の関係</text>${s}</svg></div>`+
+  `<p class="gogyo-cap">実線の矢印は育てる関係（相生）、点線の矢印はおさえる関係（相剋）です。</p>`;
+})();
+let glHist=[], glOpener=null, glUseMe=false;
+function glRender(){
+ if(glHist[glHist.length-1]==="__guide"){$("glBody").innerHTML=GUIDE;$("glPrev").hidden=glHist.length<2;$("glSheet").scrollTop=0;return}
+ const t=GLM[glHist[glHist.length-1]], you=glUseMe?youText(t.k):"";
+ const who=glMe&&glMe.name?glMe.name+"さん":"あなた";
+ $("glBody").innerHTML=`<h2 id="glTitle">${esc(t.t)}</h2><p class="yomi">${esc(t.y)}　<span style="color:var(--shu)">${esc(t.s)}</span>　${esc(t.g)}　${esc(GLD.groups[t.g])}</p>`+
+  `<p class="hito">${t.h}</p>${t.k==="五行"?GOGYO_FIG:""}<div class="gb">${t.b}</div>`+(you?`<div class="you"><h3>${esc(who)}の場合</h3>${you}</div>`:"");
+ $("glPrev").hidden=glHist.length<2; $("glSheet").scrollTop=0;
+}
+function glOpen(k,from){
+ if(!GLM[k]&&k!=="__guide")return;
+ if($("glSheet").hidden){
+  glOpener=from||document.activeElement; glHist=[]; glUseMe=$("v2").hidden&&!!glMe;
+  document.body.style.overflow="hidden"; $("glBack").hidden=false; $("glSheet").hidden=false;
+ }
+ glHist.push(k); glRender(); $("glClose").focus();
+}
+function glShut(){
+ $("glSheet").hidden=true; $("glBack").hidden=true; document.body.style.overflow=""; glHist=[];
+ if(glOpener&&document.contains(glOpener))glOpener.focus();
+}
+$("glClose").onclick=glShut; $("glBack").onclick=glShut;
+$("glPrev").onclick=()=>{glHist.pop();glRender();$("glClose").focus()};
+document.addEventListener("click",e=>{const b=e.target.closest("button.gt");if(b){e.preventDefault();glOpen(b.dataset.t,b)}});
+document.addEventListener("keydown",e=>{
+ if($("glSheet").hidden)return;
+ if(e.key==="Escape"){glShut();return}
+ if(e.key==="Tab"){ // 板の中だけを順に動く
+  const f=[...$("glSheet").querySelectorAll("button,a[href]")].filter(x=>!x.hidden&&x.offsetParent!==null);
+  if(!f.length)return; const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+ }
+});
+// 用語集の画面（グループごとの一覧と、言葉での検索）
+const toHira=s=>String(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const noTag=s=>s.replace(/<[^>]+>/g,"");
+function glList(){
+ const q=toHira($("glQ").value.trim()); let n=0;
+ $("glGroups").innerHTML=Object.entries(GLD.groups).map(([g,gn])=>{
+  const ts=GLD.terms.filter(t=>t.g===g&&(!q||[t.k,t.t,t.y,...t.al].some(x=>toHira(x).includes(q))||noTag(t.h).includes(q)));
+  n+=ts.length; if(!ts.length)return "";
+  return `<section style="padding:22px 0"><h2>${g}　${esc(gn)}</h2><div class="gllist">`+ts.map(t=>
+   `<button type="button" data-k="${esc(t.k)}"><b>${esc(t.t)}<span class="yo">${esc(t.y)}</span></b><span class="st" aria-label="大事さ ${t.s.match(/^★+/)[0].length}">${t.s.match(/^★+/)[0]}</span><span class="h">${noTag(t.h)}</span></button>`).join("")+`</div></section>`;
+ }).join("");
+ $("glNone").hidden=n>0;
+}
+$("glQ").addEventListener("input",glList);
+$("glGroups").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)glOpen(b.dataset.k,b)});
+// ── はじめての方へ ──
+const GUIDE=`<div class="guide"><h2 id="glTitle">はじめての方へ</h2><p class="yomi">3分で読めます</p>
+<h3>1. 生年月日を入れる</h3><p>生年月日と性別を入れて「占う」を押すと、結果が出ます。お名前は、なくてもかまいません。入れた内容は、お使いのスマホやパソコンの中にだけ残ります。2人の生年月日を入れると、「ふたりの相性」で2人の関係も見られます。</p>
+<h3>2. まず「主星」を見る</h3><p>画面の一番上に大きく出る星が、${gt("主星")}です。${gt("人体星図")}の胸にある星で、その人の性格の中心を表します。</p>
+<h3>3. 人体星図で、場面ごとの顔を見る</h3><p>9つのマスの図が、人体星図です。体の場所ごとに、次の人との関わりを表します。</p><ul><li>頭：親や目上</li><li>胸：自分</li><li>お腹：子どもや目下</li><li>右手：配偶者</li><li>左手：きょうだいや友人</li></ul><p>残りの3つのマスの星は、若いころ・働きざかり・晩年のエネルギーを表します。</p>
+<h3>4. 陰占と日干</h3><p>${gt("陰占")}の表は、生まれた年・月・日を漢字で表したものです。日の列の上の字（${gt("日干")}）が、その人自身を表します。</p>
+<h3>5. 守護神</h3><p>${gt("守護神")}は、命式のバランスを整えてくれる要素です。どれがあなたの守護神かは、流派によって答えがちがうことがあるため、このアプリでは表示していません。言葉の意味は、用語集で読めます。</p>
+<h3>6. 時期の流れ（大運・年運・天中殺）</h3><p>${gt("大運")}は10年ごとの流れ、${gt("年運")}は1年ごとの流れです。${gt("天中殺")}は、12年のうち2年めぐってくる「足もとをととのえる時期」です。悪いことが起こる時期という意味ではありません。</p>
+<h3>7. 点線の言葉をタップする</h3><p>点線の下線がついた言葉をタップすると、画面の下から説明が出てきます。一番上の「用語集」からも、すべての言葉を調べられます。文字が小さいときは、「文字の大きさ」で大きくできます。</p>
+<h3>8. 占いとのつきあい方</h3><p>算命学は、自分を知り、これからを考えるためのヒントです。結果で自分や人を決めつけず、不安なときは、説明の中の「過ごし方」を参考にしてください。大切な決断は、ご家族や専門家とも相談してください。</p></div>`;
+const hbarDone=()=>{$("hbar").hidden=true;try{localStorage.setItem("sanmei-hajime","1")}catch(e){}};
+$("guideBtn").onclick=e=>{hbarDone();glOpen("__guide",e.currentTarget)};
+$("hbarRead").onclick=()=>{hbarDone();glOpen("__guide",$("guideBtn"))};
+$("hbarClose").onclick=()=>{hbarDone();$("guideBtn").focus()};
+try{if(!localStorage.getItem("sanmei-hajime"))$("hbar").hidden=false}catch(e){$("hbar").hidden=false}
+// ── 文字の大きさ（3段階。選んだ大きさは覚えておく） ──
+function setFs(n){
+ if(n)document.documentElement.dataset.fs=n; else delete document.documentElement.dataset.fs;
+ [0,1,2].forEach(i=>$("fs"+i).setAttribute("aria-pressed",i===n));
+ try{localStorage.setItem("sanmei-fs",String(n))}catch(e){}
+}
+[0,1,2].forEach(i=>$("fs"+i).onclick=()=>setFs(i));
+{let n=0;try{n=Number(localStorage.getItem("sanmei-fs"))||0}catch(e){} if(n<0||n>2)n=0; setFs(n);}
+}
+</script>
+</body>
+</html>
